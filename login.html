@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login-GrowwPrint</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="icon" href="growwpark_logo.jpg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+.focus-ring-cyan:focus{
+outline:none;
+box-shadow:0 0 0 4px rgba(0,229,255,.25);
+border-color:#00E5FF;
+}
+
+*{
+transition:background-color .2s,border-color .2s,color .2s,box-shadow .2s;
+}
+
+html[dir="rtl"] .lg\:flex-row{
+flex-direction:row-reverse;
+}
+
+html[dir="rtl"] .right-4{
+right:auto;
+left:1rem;
+}
+
+@media (max-width:1023px){
+.bureau-side{
+display:none!important;
+}
+}
+
+@media (max-width:420px){
+.logo{
+margin-right:30px;
+}
+}
+</style>
+</head>
+
+<body class="antialiased min-h-screen flex items-center justify-center p-4 bg-white" id="theme-body">
+
+<div id="main-card" class="w-full max-w-5xl rounded-3xl overflow-hidden relative bg-white border-2 border-[#0A2472]/25">
+
+<!-- CONTROL PANEL -->
+<div id="control-panel" class="absolute top-4 right-4 z-30 flex items-center gap-2">
+
+<button id="rtl-toggle"
+class="bg-[#0A2472] border border-[#00E5FF] p-2.5 rounded-full shadow-md hover:opacity-90">
+<i class="fas fa-exchange-alt text-sm text-[#00E5FF]"></i>
+</button>
+
+<button id="theme-toggle"
+class="bg-[#0A2472] border border-[#00E5FF] p-2.5 rounded-full shadow-md hover:opacity-90">
+<i id="theme-icon" class="fas fa-moon text-sm text-[#00E5FF]"></i>
+</button>
+
+</div>
+
+<div class="flex flex-col lg:flex-row">
+
+<!-- LEFT PANEL -->
+<div id="login-panel" class="w-full lg:w-1/2 p-6 sm:p-8 md:p-10 bg-[#0A2472]">
+
+<div class="flex justify-center mb-6">
+<a href="index.html" class="logo text-2xl font-bold">
+<span class="text-white">Groww<span class="text-[#00E5FF]">Print</span></span>
+</a>
+</div>
+
+<h2 id="login-title" class="text-2xl sm:text-3xl text-center font-semibold text-white">
+Welcome Back ! User
+</h2>
+
+<p id="login-subtitle" class="text-blue-200 text-center mb-6">
+Continue your printing 
+</p>
+
+<form class="space-y-5">
+
+<div>
+<label id="email-label" class="text-blue-200 text-sm">
+<i class="fas fa-envelope text-[#00E5FF]"></i> work email
+</label>
+
+<input id="email-input"
+type="email"
+placeholder="engineer@printlab.com"
+class="w-full mt-2 px-4 py-3 border rounded-xl bg-white/10 border-[#00E5FF]/30 text-white focus-ring-cyan">
+</div>
+
+<div>
+<label id="password-label" class="text-blue-200 text-sm">
+<i class="fas fa-lock text-[#00E5FF]"></i> password
+</label>
+
+<input id="password-input"
+type="password"
+placeholder="········"
+class="w-full mt-2 px-4 py-3 border rounded-xl bg-white/10 border-[#00E5FF]/30 text-white focus-ring-cyan">
+</div>
+
+<div class="flex justify-between text-sm">
+
+<label id="remember-label" class="flex items-center gap-2 text-blue-200">
+<input type="checkbox" class="accent-[#00E5FF]">
+keep session
+</label>
+
+<a id="forgot-link" href="#" class="text-blue-300 hover:text-[#00E5FF]">
+reset?
+</a>
+
+</div>
+
+<button id="login-btn"
+class="w-full bg-[#00E5FF] text-[#0A2472] py-3 rounded-xl font-semibold hover:bg-[#00E5FF]/90">
+<i class="fas fa-print"></i> Login
+</button>
+
+<div class="relative my-6">
+<div class="border-t border-[#00E5FF]/30"></div>
+<span id="or-divider"
+class="absolute left-1/2 -translate-x-1/2 -top-3 bg-[#0A2472] px-3 text-blue-200 text-sm">
+or via network
+</span>
+</div>
+
+<div class="flex gap-3">
+
+<button class="social-btn flex-1 border border-[#00E5FF]/50 py-3 rounded-xl text-blue-200">
+<i class="fab fa-microsoft text-[#00E5FF]"></i> Microsoft
+</button>
+
+<button class="social-btn flex-1 border border-[#00E5FF]/50 py-3 rounded-xl text-blue-200">
+<i class="fab fa-google text-[#00E5FF]"></i> Google
+</button>
+
+</div>
+
+<p id="signup-text" class="text-center text-blue-200 pt-3">
+New to GrowwPrint?
+<a href="signup.html" class="text-[#00E5FF] font-bold">Create an account</a>
+</p>
+
+</form>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="bureau-side w-full lg:w-1/2 p-6 sm:p-8 md:p-10 flex flex-col justify-center relative overflow-hidden"
+style="background: linear-gradient(155deg, #0A2472 0%, #003153 60%, #00E5FF 220%);">
+
+<!-- background pattern -->
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+<svg width="100%" height="100%" viewBox="0 0 400 400">
+<defs>
+<pattern id="grid" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00E5FF" stroke-width="1.5" stroke-opacity="0.5"/>
+</pattern>
+</defs>
+<rect width="100%" height="100%" fill="url(#grid)" />
+</svg>
+</div>
+
+<div class="relative z-10 text-white">
+
+<!-- badge -->
+<div class="inline-block px-4 py-2 rounded-full border border-[#00E5FF] bg-[#0A2472]/60 backdrop-blur-sm mb-6">
+<span class="text-sm font-medium tracking-wider">
+<i class="fas fa-cubes mr-1 text-[#00E5FF]"></i> industrial SLA/SLS
+</span>
+</div>
+
+<!-- title -->
+<h3 class="text-3xl sm:text-4xl font-bold mb-4">
+Ready to Print
+</h3>
+
+<!-- features -->
+<div class="space-y-4 text-base sm:text-lg mb-8 max-w-md text-white/90">
+
+<p class="flex items-start gap-2">
+<i class="fas fa-check-circle mt-1 text-[#00E5FF]"></i>
+<span>Live filament tracking · 12+ materials</span>
+</p>
+
+<p class="flex items-start gap-2">
+<i class="fas fa-check-circle mt-1 text-[#00E5FF]"></i>
+<span>Automated quoting & slicing profiles</span>
+</p>
+
+<p class="flex items-start gap-2">
+<i class="fas fa-check-circle mt-1 text-[#00E5FF]"></i>
+<span>Remote print queue & camera feed</span>
+</p>
+
+<p class="flex items-start gap-2">
+<i class="fas fa-check-circle mt-1 text-[#00E5FF]"></i>
+<span>Client portal · revision history</span>
+</p>
+
+</div>
+
+<!-- rating -->
+<div class="bg-[#0A2472]/40 backdrop-blur-md inline-block px-6 py-3 rounded-full text-white font-medium shadow-xl border border-[#00E5FF]/60">
+<i class="fas fa-star text-[#00E5FF] mr-2"></i>
+4.9 · 350+ service bureaus
+</div>
+
+</div>
+</div>
+
+
+</div>
+</div>
+
+<script>
+
+const body=document.getElementById("theme-body");
+const themeToggle=document.getElementById("theme-toggle");
+const themeIcon=document.getElementById("theme-icon");
+const html=document.documentElement;
+const rtlToggle=document.getElementById("rtl-toggle");
+
+let isDark=false;
+
+function applyTheme(dark){
+
+isDark=dark;
+
+if(dark){
+
+body.classList.remove("bg-white");
+body.classList.add("bg-gray-900");
+
+document.getElementById("login-panel").classList.replace("bg-[#0A2472]","bg-[#05103b]");
+
+themeIcon.classList.replace("fa-moon","fa-sun");
+
+}else{
+
+body.classList.remove("bg-gray-900");
+body.classList.add("bg-white");
+
+document.getElementById("login-panel").classList.replace("bg-[#05103b]","bg-[#0A2472]");
+
+themeIcon.classList.replace("fa-sun","fa-moon");
+
+}
+
+localStorage.setItem("printTheme",dark);
+
+}
+
+themeToggle.addEventListener("click",()=>{
+
+applyTheme(!isDark);
+
+});
+
+rtlToggle.addEventListener("click",()=>{
+
+const dir=html.getAttribute("dir")==="rtl"?"ltr":"rtl";
+
+html.setAttribute("dir",dir);
+
+localStorage.setItem("printRTL",dir);
+
+});
+
+const savedTheme=localStorage.getItem("printTheme")==="true";
+const savedRTL=localStorage.getItem("printRTL");
+
+if(savedTheme) applyTheme(true);
+if(savedRTL) html.setAttribute("dir",savedRTL);
+
+</script>
+
+</body>
+</html>

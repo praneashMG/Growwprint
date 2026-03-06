@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 · Page Not Found · PrintLab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ----- NAVY BLUE & ELECTRIC CYAN THEME ----- */
+        :root {
+            --navy: #0A2472;
+            --cyan: #00E5FF;
+            --navy-light: #0A247220;
+            --cyan-light: #00E5FF20;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f5f7fc 0%, #eef2f9 100%);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes pulse-cyan {
+            0% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(0, 229, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0); }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .animate-pulse-cyan {
+            animation: pulse-cyan 3s infinite;
+        }
+        
+        .animate-rotate-slow {
+            animation: rotate 20s linear infinite;
+        }
+        
+        .animate-spin-slow {
+            animation: spin-slow 15s linear infinite;
+        }
+        
+        .animate-bounce-subtle {
+            animation: bounce-subtle 2s ease-in-out infinite;
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -10px rgba(0, 229, 255, 0.3);
+        }
+        
+        .bg-grid-pattern {
+            background-image: 
+                linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+    </style>
+</head>
+<body class="antialiased flex items-center justify-center p-4 min-h-screen bg-grid-pattern">
+
+    <!-- MAIN 404 FULL PAGE -->
+    <div class="w-full max-w-6xl mx-auto">
+     
+        
+        <!-- content container -->
+        <div class="relative z-10 flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+            
+            <!-- LEFT: large 404 illustration -->
+            <div class="lg:w-1/2 flex flex-col items-center lg:items-end text-center lg:text-right">
+                <div class="relative">
+                    <!-- main 404 with 3D cube -->
+                    <div class="flex items-center justify-center gap-2 sm:gap-4 mb-4 animate-float">
+                        <span class="text-8xl sm:text-9xl md:text-[10rem] font-black" style="color: #0A2472; text-shadow: 5px 5px 0 rgba(0, 229, 255, 0.3);">4</span>
+                        
+                        <div class="relative mx-2">
+                            <div class="w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 bg-gradient-to-br from-[#0A2472] to-[#00E5FF] rounded-3xl rotate-45 flex items-center justify-center shadow-2xl animate-rotate-slow" 
+                                 style="box-shadow: 0 20px 30px -5px rgba(0, 229, 255, 0.5);">
+                                <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-white/20 rounded-2xl backdrop-blur-sm flex items-center justify-center -rotate-45">
+                                    <i class="fas fa-cube text-5xl sm:text-6xl md:text-7xl text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <span class="text-8xl sm:text-9xl md:text-[10rem] font-black" style="color: #0A2472; text-shadow: 5px 5px 0 rgba(0, 229, 255, 0.3);">4</span>
+                    </div>
+                    
+                    
+                    
+                </div>
+            </div>
+            
+            <!-- RIGHT: error details and actions -->
+            <div class="lg:w-1/2 text-center lg:text-left">
+                <div class="max-w-md mx-auto lg:mx-0">
+                    <!-- error code badge -->
+                    <div class="inline-block px-4 py-2 rounded-full mb-6" style="background: #00E5FF20; border: 1px solid #00E5FF40;">
+                        <span class="text-sm font-mono" style="color: #0A2472;">ERROR_404 · STL_NOT_FOUND</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl font-bold mb-4" style="color: #0A2472;">page missing</h1>
+                    
+                    <div class="space-y-4 text-gray-600 mb-8 text-base sm:text-lg">
+                        <p class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background: #00E5FF20;">
+                                <i class="fas fa-circle-exclamation text-xs" style="color: #00E5FF;"></i>
+                            </span>
+                            <span>The STL file you're looking for has been moved, deleted, or never existed in our print queue.</span>
+                        </p>
+                        <p class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background: #00E5FF20;">
+                                <i class="fas fa-cube text-xs" style="color: #00E5FF;"></i>
+                            </span>
+                            <span>Our 3D printers can't find this layer — try checking the file name or path and try again.</span>
+                        </p>
+                    </div>
+                    
+                    <!-- action buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3 mb-6">
+                        <a href="index.html" class="flex-1 flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-white font-semibold transition-all hover-lift text-base" 
+                           style="background: #0A2472; border: 1px solid #00E5FF;">
+                            <i class="fas fa-home"></i>
+                            <span>back to home</span>
+                        </a>
+                        <a href="dashboard.html" class="flex-1 flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold transition-all hover-lift text-base" 
+                           style="background: #00E5FF20; color: #00E5FF; border: 1px solid #00E5FF40;">
+                            <i class="fas fa-print"></i>
+                            <span>go to dashboard</span>
+                        </a>
+                    </div>
+                    
+                  
+                  
+                </div>
+            </div>
+        </div>
+        
+    
+    </div>
+
+</body>
+</html>
