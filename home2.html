@@ -3,644 +3,643 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home2-GrowwPrint</title>
+    <title>Home2-PrintPrint</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-             <link rel="icon" href="growwpark_logo.jpg">
-                    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<script>
-  tailwind.config = {
-    darkMode: 'class'
-  }
-</script>
-
+    <link rel="icon" href="growwpark_logo.jpg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <style>
+        /* Remove any potential margin/padding from the footer's container */
+        #footer {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
+        footer {
+            margin-top: 0 !important;
+        }
+        /* Ensure no extra spacing from previous sections */
+        section:last-of-type {
+            margin-bottom: 0 !important;
+        }
+    </style>
 </head>
 <body>
-       <div id="navbar"></div>
+    <div id="navbar"></div>
 
-<!-- ===============================
-   HOME 2 HERO SECTION
-================================ -->
-<section class="relative min-h-screen flex items-center 
-                bg-[#0B1120] dark:bg-[#0B1120] overflow-hidden">
+    <!-- ===============================
+        HOME 2 HERO SECTION
+    ================================ -->
+    <section class="relative min-h-screen flex items-center 
+                    bg-[#0B1120] dark:bg-[#0B1120] overflow-hidden">
 
-  <!-- Background Image -->
-  <div class="absolute inset-0">
-    <img src="images\bg2.avif"
-         alt="3D Printing Machine"
-         class="w-full h-full object-cover opacity-10 dark:opacity-20">
-  </div>
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img src="images/bg2.avif"
+                 alt="3D Printing Machine"
+                 class="w-full h-full object-cover opacity-10 dark:opacity-20">
+        </div>
 
-  <!-- Content Container -->
-  <div class="relative container mx-auto px-6 lg:px-16 py-20">
+        <!-- Content Container -->
+        <div class="relative container mx-auto px-6 lg:px-16 py-20">
 
-    <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
 
-      <!-- LEFT CONTENT -->
-      <div class="text-center lg:text-left">
+                <!-- LEFT CONTENT -->
+                <div class="text-center lg:text-left">
 
-        <span class="inline-block px-4 py-2 mt-10 rounded-full 
-                     bg-[#00E5FF]/10 text-white 
-                     font-semibold text-sm mb-6">
-          Advanced Additive Manufacturing
-        </span>
+                    <span class="inline-block px-4 py-2 mt-10 rounded-full 
+                                 bg-[#00E5FF]/10 text-white 
+                                 font-semibold text-sm mb-6">
+                        Advanced Additive Manufacturing
+                    </span>
 
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold 
-                   text-white dark:text-white leading-tight mb-6">
-          Precision 3D Printing <br>
-          <span class="text-[#00E5FF]">Built for Innovation</span>
-        </h1>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold 
+                               text-white dark:text-white leading-tight mb-6">
+                        Precision 3D Printing <br>
+                        <span class="text-[#00E5FF]">Built for Innovation</span>
+                    </h1>
 
-        <p class="text-lg text-white dark:text-gray-400 mb-8 max-w-xl mx-auto lg:mx-0">
-          From rapid prototyping to industrial production, we transform 
-          digital designs into high-performance physical parts with unmatched accuracy.
-        </p>
+                    <p class="text-lg text-white dark:text-gray-400 mb-8 max-w-xl mx-auto lg:mx-0">
+                        From rapid prototyping to industrial production, we transform 
+                        digital designs into high-performance physical parts with unmatched accuracy.
+                    </p>
 
-        <!-- Buttons -->
-        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <!-- Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
 
-          <a href="services.html"
-             class="px-8 py-3 rounded-lg font-semibold 
-                    bg-[#00E5FF] text-[#001F3F] 
-                    hover:scale-105 hover:shadow-xl 
-                    transition-all duration-300">
-            Upload CAD File
-          </a>
+                        <a href="services.html"
+                           class="px-8 py-3 rounded-lg font-semibold 
+                                  bg-[#00E5FF] text-[#214f6e] 
+                                  hover:scale-105 hover:shadow-xl 
+                                  transition-all duration-300">
+                            Upload CAD File
+                        </a>
 
-        
+                    </div>
+
+                </div>
+
+                <!-- RIGHT IMAGE CARD -->
+                <div class="relative">
+
+                    <div class="rounded-3xl overflow-hidden shadow-2xl 
+                                border border-gray-200 dark:border-gray-700 
+                                bg-white dark:bg-[#111827]">
+
+                        <img src="images/img1.avif"
+                             alt="Industrial 3D Printer"
+                             class="w-full h-[400px] object-cover">
+                    </div>
+
+                </div>
+
+            </div>
 
         </div>
 
-      </div>
+    </section>
+    <!-- ===============================
+        INDUSTRY APPLICATIONS SECTION
+    ================================ -->
+    <section class="py-20 bg-gray-50 dark:bg-[#0B1120] transition-all duration-300">
 
-      <!-- RIGHT IMAGE CARD -->
-      <div class="relative">
+        <div class="container mx-auto px-6 lg:px-16">
 
-        <div class="rounded-3xl overflow-hidden shadow-2xl 
-                    border border-gray-200 dark:border-gray-700 
-                    bg-white dark:bg-[#111827]">
+            <!-- Heading -->
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
+                    Industry Applications</span>
+                </h2>
+                <p class="mt-4 text-gray-600 dark:text-gray-400">
+                    Delivering precision-engineered 3D Printed solutions across multiple industries.
+                </p>
+            </div>
 
-          <img src="images\img1.avif"
-               alt="Industrial 3D Printer"
-               class="w-full h-[400px] object-cover">
+            <!-- Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+
+                <!-- Card 1 -->
+                <div class="group rounded-2xl overflow-hidden bg-white dark:bg-[#111827] 
+                            border border-gray-200 dark:border-gray-700 
+                            hover:-translate-y-2 hover:shadow-2xl 
+                            transition-all duration-300">
+
+                    <div class="overflow-hidden">
+                        <img src="images/Automotive.avif"
+                             alt="Automotive Industry"
+                             class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                            Automotive
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">
+                            Functional prototypes, tooling components, and lightweight production parts.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group rounded-2xl overflow-hidden bg-white dark:bg-[#111827] 
+                            border border-gray-200 dark:border-gray-700 
+                            hover:-translate-y-2 hover:shadow-2xl 
+                            transition-all duration-300">
+
+                    <div class="overflow-hidden">
+                        <img src="images/Medical.avif"
+                             alt="Medical Industry"
+                             class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                            Medical
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">
+                            High-precision surgical models, device components, and custom-fit solutions.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group rounded-2xl overflow-hidden bg-white dark:bg-[#111827] 
+                            border border-gray-200 dark:border-gray-700 
+                            hover:-translate-y-2 hover:shadow-2xl 
+                            transition-all duration-300">
+
+                    <div class="overflow-hidden">
+                        <img src="images/Aerospace.webp"
+                             alt="Aerospace Industry"
+                             class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                            Aerospace
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">
+                            Lightweight structural components engineered for strength and efficiency.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
         </div>
 
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-<!-- ===============================
-   INDUSTRY APPLICATIONS SECTION
-================================ -->
-<section class="py-20 bg-gray-50 dark:bg-[#0B1120] transition-all duration-300">
-
-  <div class="container mx-auto px-6 lg:px-16">
-
-    <!-- Heading -->
-    <div class="text-center max-w-3xl mx-auto">
-      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
-        Industry Applications</span>
-      </h2>
-      <p class="mt-4 text-gray-600 dark:text-gray-400">
-        Delivering precision-engineered 3D printed solutions across multiple industries.
-      </p>
-    </div>
-
-    <!-- Grid -->
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
-
-      <!-- Card 1 -->
-      <div class="group rounded-2xl overflow-hidden bg-white dark:bg-[#111827] 
-                  border border-gray-200 dark:border-gray-700 
-                  hover:-translate-y-2 hover:shadow-2xl 
-                  transition-all duration-300">
-
-        <div class="overflow-hidden">
-          <img src="images\Automotive.avif"
-               alt="Automotive Industry"
-               class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
         </div>
 
-        <div class="p-6">
-          <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-            Automotive
-          </h3>
-          <p class="text-gray-600 dark:text-gray-400 text-sm">
-            Functional prototypes, tooling components, and lightweight production parts.
-          </p>
-        </div>
-      </div>
+    </section>
 
-      <!-- Card 2 -->
-      <div class="group rounded-2xl overflow-hidden bg-white dark:bg-[#111827] 
-                  border border-gray-200 dark:border-gray-700 
-                  hover:-translate-y-2 hover:shadow-2xl 
-                  transition-all duration-300">
+    <!-- ===============================
+        TECHNOLOGIES COMPARISON SECTION
+    ================================ -->
+    <section class="py-20 bg-white dark:bg-[#0B1120] transition-all duration-300">
 
-        <div class="overflow-hidden">
-          <img src="images\Medical.avif"
-               alt="Medical Industry"
-               class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
-        </div>
+        <div class="container mx-auto px-6 lg:px-16">
 
-        <div class="p-6">
-          <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-            Medical
-          </h3>
-          <p class="text-gray-600 dark:text-gray-400 text-sm">
-            High-precision surgical models, device components, and custom-fit solutions.
-          </p>
-        </div>
-      </div>
+            <!-- Heading -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
+                    3D Printing Technology Comparison</span>
+                </h2>
+                <p class="mt-4 text-gray-600 dark:text-gray-400">
+                    Choose the right additive manufacturing process based on precision, strength, and application requirements.
+                </p>
+            </div>
 
-      <!-- Card 3 -->
-      <div class="group rounded-2xl overflow-hidden bg-white dark:bg-[#111827] 
-                  border border-gray-200 dark:border-gray-700 
-                  hover:-translate-y-2 hover:shadow-2xl 
-                  transition-all duration-300">
+            <!-- Comparison Grid -->
+            <!-- Comparison Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-        <div class="overflow-hidden">
-          <img src="images\Aerospace.webp"
-               alt="Aerospace Industry"
-               class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
-        </div>
+                <!-- FDM -->
+                <div class="rounded-2xl border border-gray-200 dark:border-gray-700 
+                            bg-gray-50 dark:bg-[#111827] 
+                            p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
 
-        <div class="p-6">
-          <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-            Aerospace
-          </h3>
-          <p class="text-gray-600 dark:text-gray-400 text-sm">
-            Lightweight structural components engineered for strength and efficiency.
-          </p>
-        </div>
-      </div>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                        FDM
+                    </h3>
 
-      </div>
+                    <ul class="space-y-3 text-gray-700 dark:text-white text-sm">
+                        <li><i class="bi bi-check2-circle"></i> Cost-effective production</li>
+                        <li><i class="bi bi-check2-circle"></i> Strong thermoplastic parts</li>
+                        <li><i class="bi bi-check2-circle"></i> Ideal for functional prototypes</li>
+                        <li><i class="bi bi-x-circle"></i> Moderate surface finish</li>
+                        <li><i class="bi bi-x-circle"></i> Lower fine-detail accuracy</li>
+                    </ul>
 
-    </div>
+                    <div class="mt-6">
+                        <span class="text-black dark:text-white font-semibold">Best For:</span>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            Mechanical parts, jigs, fixtures, rapid prototyping.
+                        </p>
+                    </div>
+                </div>
 
-  </div>
+                <!-- SLA (Highlighted) -->
+                <div class="rounded-2xl border-2 border-[#00E5FF] 
+                            bg-white dark:bg-[#111827] 
+                            p-8 relative 
+                            transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
 
-</section>
+                    <span class="absolute top-4 right-4 
+                                 bg-[#00E5FF] text-[#214f6e] 
+                                 text-xs font-semibold px-3 py-1 rounded-full">
+                        Recommended
+                    </span>
 
-<!-- ===============================
-   TECHNOLOGIES COMPARISON SECTION
-================================ -->
-<section class="py-20 bg-white dark:bg-[#0B1120] transition-all duration-300">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                        SLA
+                    </h3>
 
-  <div class="container mx-auto px-6 lg:px-16">
+                    <ul class="space-y-3 text-gray-700 dark:text-white text-sm">
+                        <li><i class="bi bi-check2-circle"></i> High precision & fine detail</li>
+                        <li><i class="bi bi-check2-circle"></i> Smooth surface finish</li>
+                        <li><i class="bi bi-check2-circle"></i> Ideal for medical models</li>
+                        <li><i class="bi bi-x-circle"></i> Resin cost higher</li>
+                        <li><i class="bi bi-x-circle"></i> Less impact resistant</li>
+                    </ul>
 
-    <!-- Heading -->
-    <div class="text-center max-w-3xl mx-auto mb-16">
-      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
-        3D Printing Technology Comparison</span>
-      </h2>
-      <p class="mt-4 text-gray-600 dark:text-gray-400">
-        Choose the right additive manufacturing process based on precision, strength, and application requirements.
-      </p>
-    </div>
+                    <div class="mt-6">
+                        <span class="text-black dark:text-white font-semibold">Best For:</span>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            Dental models, miniatures, detailed components.
+                        </p>
+                    </div>
+                </div>
 
-    <!-- Comparison Grid -->
-<!-- Comparison Grid -->
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- SLS -->
+                <div class="rounded-2xl border border-gray-200 dark:border-gray-700 
+                            bg-gray-50 dark:bg-[#111827] 
+                            p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
 
-      <!-- FDM -->
-      <div class="rounded-2xl border border-gray-200 dark:border-gray-700 
-                  bg-gray-50 dark:bg-[#111827] 
-                  p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                        SLS
+                    </h3>
 
-        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-          FDM
-        </h3>
+                    <ul class="space-y-3 text-gray-700 dark:text-white text-sm">
+                        <li><i class="bi bi-check2-circle"></i> No support structures needed</li>
+                        <li><i class="bi bi-check2-circle"></i> Strong & durable nylon parts</li>
+                        <li><i class="bi bi-check2-circle"></i> Suitable for end-use products</li>
+                        <li><i class="bi bi-x-circle"></i> Higher machine cost</li>
+                        <li><i class="bi bi-x-circle"></i> Slightly rough texture</li>
+                    </ul>
 
-        <ul class="space-y-3 text-gray-700 dark:text-white text-sm">
-          <li><i class="bi bi-check2-circle"></i> Cost-effective production</li>
-          <li><i class="bi bi-check2-circle"></i> Strong thermoplastic parts</li>
-          <li><i class="bi bi-check2-circle"></i> Ideal for functional prototypes</li>
-          <li><i class="bi bi-x-circle"></i> Moderate surface finish</li>
-          <li><i class="bi bi-x-circle"></i> Lower fine-detail accuracy</li>
-        </ul>
+                    <div class="mt-6">
+                        <span class="text-black dark:text-white font-semibold">Best For:</span>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            Functional production parts and complex geometries.
+                        </p>
+                    </div>
+                </div>
 
-        <div class="mt-6">
-          <span class="text-black dark:text-white font-semibold">Best For:</span>
-          <p class="text-sm text-gray-600 dark:text-gray-400">
-            Mechanical parts, jigs, fixtures, rapid prototyping.
-          </p>
-        </div>
-      </div>
+            </div>
 
-      <!-- SLA (Highlighted) -->
-      <div class="rounded-2xl border-2 border-[#00E5FF] 
-                  bg-white dark:bg-[#111827] 
-                  p-8 relative 
-                  transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
-
-        <span class="absolute top-4 right-4 
-                     bg-[#00E5FF] text-[#001F3F] 
-                     text-xs font-semibold px-3 py-1 rounded-full">
-          Recommended
-        </span>
-
-        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-          SLA
-        </h3>
-
-        <ul class="space-y-3 text-gray-700 dark:text-white text-sm">
-          <li><i class="bi bi-check2-circle"></i> High precision & fine detail</li>
-          <li><i class="bi bi-check2-circle"></i> Smooth surface finish</li>
-          <li><i class="bi bi-check2-circle"></i> Ideal for medical models</li>
-          <li><i class="bi bi-x-circle"></i> Resin cost higher</li>
-          <li><i class="bi bi-x-circle"></i> Less impact resistant</li>
-        </ul>
-
-        <div class="mt-6">
-          <span class="text-black dark:text-white font-semibold">Best For:</span>
-          <p class="text-sm text-gray-600 dark:text-gray-400">
-            Dental models, miniatures, detailed components.
-          </p>
-        </div>
-      </div>
-
-      <!-- SLS -->
-      <div class="rounded-2xl border border-gray-200 dark:border-gray-700 
-                  bg-gray-50 dark:bg-[#111827] 
-                  p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
-
-        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-          SLS
-        </h3>
-
-        <ul class="space-y-3 text-gray-700 dark:text-white text-sm">
-          <li><i class="bi bi-check2-circle"></i> No support structures needed</li>
-          <li><i class="bi bi-check2-circle"></i> Strong & durable nylon parts</li>
-          <li><i class="bi bi-check2-circle"></i> Suitable for end-use products</li>
-          <li><i class="bi bi-x-circle"></i> Higher machine cost</li>
-          <li><i class="bi bi-x-circle"></i> Slightly rough texture</li>
-        </ul>
-
-        <div class="mt-6">
-          <span class="text-black dark:text-white font-semibold">Best For:</span>
-          <p class="text-sm text-gray-600 dark:text-gray-400">
-            Functional production parts and complex geometries.
-          </p>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-<!-- ===============================
-   WHY CHOOSE US SECTION
-================================ -->
-<section class="py-20 bg-gray-50 dark:bg-[#0B1120] transition-all duration-300">
-
-  <div class="container mx-auto px-6 lg:px-16">
-
-    <!-- Heading -->
-    <div class="text-center max-w-3xl mx-auto mb-16">
-      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
-        Why Choose Us</span>
-      </h2>
-      <p class="mt-4 text-gray-600 dark:text-gray-400">
-        We combine engineering expertise, advanced technology, and fast turnaround 
-        to deliver superior additive manufacturing solutions.
-      </p>
-    </div>
-
-    <!-- Features Grid -->
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-
-      <!-- Feature 1 -->
-      <div class="p-8 rounded-2xl bg-white dark:bg-[#111827] 
-                  border border-gray-200 dark:border-gray-700 
-                  hover:-translate-y-2 hover:shadow-2xl 
-                  transition-all duration-300">
-
-        <div class="w-14 h-14 flex items-center justify-center 
-                    rounded-xl bg-[#00E5FF]/10 text-[#00E5FF] mb-6 text-2xl">
-          <i class="bi bi-gear-fill"></i>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-          Industrial Equipment
-        </h3>
+    </section>
+    <!-- ===============================
+        WHY CHOOSE US SECTION
+    ================================ -->
+    <section class="py-20 bg-gray-50 dark:bg-[#0B1120] transition-all duration-300">
 
-        <p class="text-gray-600 dark:text-gray-400 text-sm">
-          High-performance 3D printers ensuring precision, durability, and 
-          consistent quality across every project.
-        </p>
-      </div>
+        <div class="container mx-auto px-6 lg:px-16">
 
-      <!-- Feature 2 -->
-      <div class="p-8 rounded-2xl bg-white dark:bg-[#111827] 
-                  border border-gray-200 dark:border-gray-700 
-                  hover:-translate-y-2 hover:shadow-2xl 
-                  transition-all duration-300">
+            <!-- Heading -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
+                    Why Choose Us</span>
+                </h2>
+                <p class="mt-4 text-gray-600 dark:text-gray-400">
+                    We combine engineering expertise, advanced technology, and fast turnaround 
+                    to deliver superior additive manufacturing solutions.
+                </p>
+            </div>
 
-        <div class="w-14 h-14 flex items-center justify-center 
-                    rounded-xl bg-[#00E5FF]/10 text-[#00E5FF] mb-6 text-2xl">
-          <i class="bi bi-hourglass-split"></i>
+            <!-- Features Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Feature 1 -->
+                <div class="p-8 rounded-2xl bg-white dark:bg-[#111827] 
+                            border border-gray-200 dark:border-gray-700 
+                            hover:-translate-y-2 hover:shadow-2xl 
+                            transition-all duration-300">
+
+                    <div class="w-14 h-14 flex items-center justify-center 
+                                rounded-xl bg-[#00E5FF]/10 text-[#00E5FF] mb-6 text-2xl">
+                        <i class="bi bi-gear-fill"></i>
+                    </div>
+
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                        Industrial Equipment
+                    </h3>
+
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">
+                        High-performance 3D Printers ensuring precision, durability, and 
+                        consistent quality across every project.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="p-8 rounded-2xl bg-white dark:bg-[#111827] 
+                            border border-gray-200 dark:border-gray-700 
+                            hover:-translate-y-2 hover:shadow-2xl 
+                            transition-all duration-300">
+
+                    <div class="w-14 h-14 flex items-center justify-center 
+                                rounded-xl bg-[#00E5FF]/10 text-[#00E5FF] mb-6 text-2xl">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                        Fast Turnaround Time
+                    </h3>
+
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">
+                        Rapid prototyping and streamlined production workflows to 
+                        accelerate your product development cycle.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="p-8 rounded-2xl bg-white dark:bg-[#111827] 
+                            border border-gray-200 dark:border-gray-700 
+                            hover:-translate-y-2 hover:shadow-2xl 
+                            transition-all duration-300">
+
+                    <div class="w-14 h-14 flex items-center justify-center 
+                                rounded-xl bg-[#00E5FF]/10 text-[#00E5FF] mb-6 text-2xl">
+                        <i class="bi bi-airplane-engines-fill"></i>
+                    </div>
+
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                        Precision & Accuracy
+                    </h3>
+
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">
+                        Dimensional accuracy and fine detailing optimized for 
+                        engineering, medical, and industrial applications.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="p-8 rounded-2xl bg-white dark:bg-[#111827] 
+                            border border-gray-200 dark:border-gray-700 
+                            hover:-translate-y-2 hover:shadow-2xl 
+                            transition-all duration-300">
+
+                    <div class="w-14 h-14 flex items-center justify-center 
+                                rounded-xl bg-[#00E5FF]/10 text-[#00E5FF] mb-6 text-2xl">
+                        <i class="bi bi-database-fill-exclamation"></i>
+                    </div>
+
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                        Premium Material Options
+                    </h3>
+
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">
+                        Wide range of engineering-grade plastics and resins 
+                        tailored to meet strength and performance needs.
+                    </p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="p-8 rounded-2xl bg-white dark:bg-[#111827] 
+                            border border-gray-200 dark:border-gray-700 
+                            hover:-translate-y-2 hover:shadow-2xl 
+                            transition-all duration-300">
+
+                    <div class="w-14 h-14 flex items-center justify-center 
+                                rounded-xl bg-[#00E5FF]/10 text-[#00E5FF] mb-6 text-2xl">
+                        <i class="bi bi-shield-fill-exclamation"></i>
+                    </div>
+
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                        Scalable & Durable Production
+                    </h3>
+
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">
+                        From single prototypes to batch production runs — 
+                        we scale seamlessly with your business needs.
+                    </p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="p-8 rounded-2xl bg-white dark:bg-[#111827] 
+                            border border-gray-200 dark:border-gray-700 
+                            hover:-translate-y-2 hover:shadow-2xl 
+                            transition-all duration-300">
+
+                    <div class="w-14 h-14 flex items-center justify-center 
+                                rounded-xl bg-[#00E5FF]/10 text-[#00E5FF] mb-6 text-2xl">
+                        <i class="bi bi-hand-thumbs-up-fill"></i>
+                    </div>
+
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                        Engineering Support
+                    </h3>
+
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">
+                        Our experts guide you through design optimization, material 
+                        selection, and production planning.
+                    </p>
+                </div>
+
+            </div>
+
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-          Fast Turnaround Time
-        </h3>
+    </section>
+    <!-- ===============================
+        TESTIMONIALS SECTION
+    ================================ -->
+    <section class="py-20 bg-white dark:bg-[#0B1120] transition-all duration-300">
 
-        <p class="text-gray-600 dark:text-gray-400 text-sm">
-          Rapid prototyping and streamlined production workflows to 
-          accelerate your product development cycle.
-        </p>
-      </div>
+        <div class="container mx-auto px-6 lg:px-16">
 
-      <!-- Feature 3 -->
-      <div class="p-8 rounded-2xl bg-white dark:bg-[#111827] 
-                  border border-gray-200 dark:border-gray-700 
-                  hover:-translate-y-2 hover:shadow-2xl 
-                  transition-all duration-300">
+            <!-- Heading -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
+                    What Our Clients Say</span>
+                </h2>
+                <p class="mt-4 text-gray-600 dark:text-gray-400">
+                    Trusted by engineers, designers, and manufacturers across industries.
+                </p>
+            </div>
 
-        <div class="w-14 h-14 flex items-center justify-center 
-                    rounded-xl bg-[#00E5FF]/10 text-[#00E5FF] mb-6 text-2xl">
-          <i class="bi bi-airplane-engines-fill"></i>
+            <!-- Testimonials Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Testimonial 1 -->
+                <div class="p-8 rounded-2xl bg-gray-50 dark:bg-[#111827] 
+                            border border-gray-200 dark:border-gray-700 
+                            hover:-translate-y-2 hover:shadow-2xl 
+                            transition-all duration-300">
+
+                    <div class="flex items-center mb-6">
+                        <img src="images/profile1.jpg"
+                             alt="Client"
+                             class="w-14 h-14 rounded-full object-cover border-2 border-[#00E5FF]">
+                        <div class="ml-4">
+                            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
+                                Rajesh Kumar
+                            </h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">
+                                Automotive Engineer
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                        “The precision and durability of the prototypes exceeded our expectations. 
+                        Turnaround time was incredibly professional.”
+                    </p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="p-8 rounded-2xl bg-gray-50 dark:bg-[#111827] 
+                            border border-gray-200 dark:border-gray-700 
+                            hover:-translate-y-2 hover:shadow-2xl 
+                            transition-all duration-300">
+
+                    <div class="flex items-center mb-6">
+                        <img src="images/profile2.jpg"
+                             alt="Client"
+                             class="w-14 h-14 rounded-full object-cover border-2 border-[#00E5FF]">
+                        <div class="ml-4">
+                            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
+                                Priya Sharma
+                            </h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">
+                                Product Designer
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                        “SLA Printing quality was outstanding. The surface finish was smooth 
+                        and perfect for our presentation models.”
+                    </p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="p-8 rounded-2xl bg-gray-50 dark:bg-[#111827] 
+                            border border-gray-200 dark:border-gray-700 
+                            hover:-translate-y-2 hover:shadow-2xl 
+                            transition-all duration-300">
+
+                    <div class="flex items-center mb-6">
+                        <img src="images/profile3.jpg"
+                             alt="Client"
+                             class="w-14 h-14 rounded-full object-cover border-2 border-[#00E5FF]">
+                        <div class="ml-4">
+                            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
+                                Arjun Mehta
+                            </h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">
+                                Manufacturing Lead
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                        “Their scalable production capabilities helped us move from prototype 
+                        to batch manufacturing seamlessly.”
+                    </p>
+                </div>
+
+            </div>
+
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-          Precision & Accuracy
-        </h3>
+    </section>
+    <!-- ===============================
+        STRONG CONVERSION CTA SECTION
+    ================================ -->
+    <section class="relative py-24 overflow-hidden">
 
-        <p class="text-gray-600 dark:text-gray-400 text-sm">
-          Dimensional accuracy and fine detailing optimized for 
-          engineering, medical, and industrial applications.
-        </p>
-      </div>
-
-      <!-- Feature 4 -->
-      <div class="p-8 rounded-2xl bg-white dark:bg-[#111827] 
-                  border border-gray-200 dark:border-gray-700 
-                  hover:-translate-y-2 hover:shadow-2xl 
-                  transition-all duration-300">
-
-        <div class="w-14 h-14 flex items-center justify-center 
-                    rounded-xl bg-[#00E5FF]/10 text-[#00E5FF] mb-6 text-2xl">
-          <i class="bi bi-database-fill-exclamation"></i>
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img src="images/Automotive Prototype.avif"
+                 alt="3D Printing Background"
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/70 dark:bg-black/85"></div>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-          Premium Material Options
-        </h3>
+        <div class="relative container mx-auto px-6 lg:px-16 text-center">
 
-        <p class="text-gray-600 dark:text-gray-400 text-sm">
-          Wide range of engineering-grade plastics and resins 
-          tailored to meet strength and performance needs.
-        </p>
-      </div>
+            <!-- Heading -->
+            <h2 class="text-3xl md:text-5xl font-bold text-white dark:text-white leading-tight">
+                Ready to Turn Your <span class="text-[#00E5FF]">Idea into Reality?</span>
+            </h2>
 
-      <!-- Feature 5 -->
-      <div class="p-8 rounded-2xl bg-white dark:bg-[#111827] 
-                  border border-gray-200 dark:border-gray-700 
-                  hover:-translate-y-2 hover:shadow-2xl 
-                  transition-all duration-300">
-
-        <div class="w-14 h-14 flex items-center justify-center 
-                    rounded-xl bg-[#00E5FF]/10 text-[#00E5FF] mb-6 text-2xl">
-          <i class="bi bi-shield-fill-exclamation"></i>
-        </div>
-
-        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-          Scalable & Durable Production
-        </h3>
-
-        <p class="text-gray-600 dark:text-gray-400 text-sm">
-          From single prototypes to batch production runs — 
-          we scale seamlessly with your business needs.
-        </p>
-      </div>
-
-      <!-- Feature 6 -->
-      <div class="p-8 rounded-2xl bg-white dark:bg-[#111827] 
-                  border border-gray-200 dark:border-gray-700 
-                  hover:-translate-y-2 hover:shadow-2xl 
-                  transition-all duration-300">
-
-        <div class="w-14 h-14 flex items-center justify-center 
-                    rounded-xl bg-[#00E5FF]/10 text-[#00E5FF] mb-6 text-2xl">
-          <i class="bi bi-hand-thumbs-up-fill"></i>
-        </div>
-
-        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-           Engineering Support
-        </h3>
-
-        <p class="text-gray-600 dark:text-gray-400 text-sm">
-          Our experts guide you through design optimization, material 
-          selection, and production planning.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-<!-- ===============================
-   TESTIMONIALS SECTION
-================================ -->
-<section class="py-20 bg-white dark:bg-[#0B1120] transition-all duration-300">
-
-  <div class="container mx-auto px-6 lg:px-16">
-
-    <!-- Heading -->
-    <div class="text-center max-w-3xl mx-auto mb-16">
-      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
-        What Our Clients Say</span>
-      </h2>
-      <p class="mt-4 text-gray-600 dark:text-gray-400">
-        Trusted by engineers, designers, and manufacturers across industries.
-      </p>
-    </div>
-
-    <!-- Testimonials Grid -->
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-      <!-- Testimonial 1 -->
-      <div class="p-8 rounded-2xl bg-gray-50 dark:bg-[#111827] 
-                  border border-gray-200 dark:border-gray-700 
-                  hover:-translate-y-2 hover:shadow-2xl 
-                  transition-all duration-300">
-
-        <div class="flex items-center mb-6">
-          <img src="images\profile1.jpg"
-               alt="Client"
-               class="w-14 h-14 rounded-full object-cover border-2 border-[#00E5FF]">
-          <div class="ml-4">
-            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
-              Rajesh Kumar
-            </h4>
-            <p class="text-sm text-gray-500 dark:text-gray-400">
-              Automotive Engineer
+            <!-- Subtext -->
+            <p class="mt-6 max-w-2xl mx-auto text-white dark:text-gray-400 text-lg">
+                Upload your CAD file and receive a fast, accurate quote within hours. 
+                From rapid prototyping to production-grade manufacturing — we’ve got you covered.
             </p>
-          </div>
+
+            <!-- CTA Buttons -->
+            <div class="mt-10 flex flex-col sm:flex-row justify-center gap-6">
+
+                <!-- Primary Button -->
+                <a href="contact.html"
+                   class="px-8 py-4 rounded-full font-semibold text-black 
+                          bg-[#00E5FF] hover:bg-cyan-400
+                          transition-all duration-300 
+                          shadow-lg hover:shadow-cyan-400/40 
+                          hover:-translate-y-1">
+                    Get Instant Quote
+                </a>
+
+                <!-- Secondary Button -->
+                <a href="contact.html"
+                   class="px-8 py-4 rounded-full font-semibold 
+                          text-white dark:text-white 
+                          border-2 border-[#00E5FF] dark:border-white 
+                          hover:border-[#00E5FF] hover:text-[#00E5FF]
+                          transition-all duration-300 
+                          hover:-translate-y-1">
+                    Talk to an Expert
+                </a>
+
+            </div>
+
+            <!-- Trust Indicators -->
+            <div class="mt-12 flex flex-wrap justify-center items-center gap-8 text-sm text-white dark:text-gray-400">
+
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 bg-[#00E5FF] rounded-full"></span>
+                    <span>ISO Certified</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 bg-[#00E5FF] rounded-full"></span>
+                    <span>24–48 Hour Turnaround</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 bg-[#00E5FF] rounded-full"></span>
+                    <span>Global Shipping</span>
+                </div>
+
+            </div>
+
         </div>
 
-        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-          “The precision and durability of the prototypes exceeded our expectations. 
-          Turnaround time was incredibly professional.”
-        </p>
-      </div>
+    </section>
 
-      <!-- Testimonial 2 -->
-      <div class="p-8 rounded-2xl bg-gray-50 dark:bg-[#111827] 
-                  border border-gray-200 dark:border-gray-700 
-                  hover:-translate-y-2 hover:shadow-2xl 
-                  transition-all duration-300">
-
-        <div class="flex items-center mb-6">
-          <img src="images\profile2.jpg"
-               alt="Client"
-               class="w-14 h-14 rounded-full object-cover border-2 border-[#00E5FF]">
-          <div class="ml-4">
-            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
-              Priya Sharma
-            </h4>
-            <p class="text-sm text-gray-500 dark:text-gray-400">
-              Product Designer
-            </p>
-          </div>
-        </div>
-
-        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-          “SLA printing quality was outstanding. The surface finish was smooth 
-          and perfect for our presentation models.”
-        </p>
-      </div>
-
-      <!-- Testimonial 3 -->
-      <div class="p-8 rounded-2xl bg-gray-50 dark:bg-[#111827] 
-                  border border-gray-200 dark:border-gray-700 
-                  hover:-translate-y-2 hover:shadow-2xl 
-                  transition-all duration-300">
-
-        <div class="flex items-center mb-6">
-          <img src="images\profile3.jpg"
-               alt="Client"
-               class="w-14 h-14 rounded-full object-cover border-2 border-[#00E5FF]">
-          <div class="ml-4">
-            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
-              Arjun Mehta
-            </h4>
-            <p class="text-sm text-gray-500 dark:text-gray-400">
-              Manufacturing Lead
-            </p>
-          </div>
-        </div>
-
-        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-          “Their scalable production capabilities helped us move from prototype 
-          to batch manufacturing seamlessly.”
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-<!-- ===============================
-   STRONG CONVERSION CTA SECTION
-================================ -->
-<section class="relative py-24 overflow-hidden">
-
-  <!-- Background Image -->
-  <div class="absolute inset-0">
-    <img src="images\Automotive Prototype.avif"
-         alt="3D Printing Background"
-         class="w-full h-full object-cover">
-    <div class="absolute inset-0 bg-black/70 dark:bg-black/85"></div>
-  </div>
-
-  <div class="relative container mx-auto px-6 lg:px-16 text-center">
-
-    <!-- Heading -->
-    <h2 class="text-3xl md:text-5xl font-bold text-white dark:text-white leading-tight">
-      Ready to Turn Your <span class="text-[#00E5FF]">Idea into Reality?</span>
-    </h2>
-
-    <!-- Subtext -->
-    <p class="mt-6 max-w-2xl mx-auto text-white dark:text-gray-400 text-lg">
-      Upload your CAD file and receive a fast, accurate quote within hours. 
-      From rapid prototyping to production-grade manufacturing — we’ve got you covered.
-    </p>
-
-    <!-- CTA Buttons -->
-    <div class="mt-10 flex flex-col sm:flex-row justify-center gap-6">
-
-      <!-- Primary Button -->
-      <a href="contact.html"
-         class="px-8 py-4 rounded-full font-semibold text-black 
-                bg-[#00E5FF] hover:bg-cyan-400
-                transition-all duration-300 
-                shadow-lg hover:shadow-cyan-400/40 
-                hover:-translate-y-1">
-        Get Instant Quote
-      </a>
-
-      <!-- Secondary Button -->
-      <a href="contact.html"
-         class="px-8 py-4 rounded-full font-semibold 
-                text-white dark:text-white 
-                border-2 border-[#00E5FF] dark:border-white 
-                hover:border-[#00E5FF] hover:text-[#00E5FF]
-                transition-all duration-300 
-                hover:-translate-y-1">
-        Talk to an Expert
-      </a>
-
-    </div>
-
-    <!-- Trust Indicators -->
-    <div class="mt-12 flex flex-wrap justify-center items-center gap-8 text-sm text-white dark:text-gray-400">
-
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 bg-[#00E5FF] rounded-full"></span>
-        <span>ISO Certified</span>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 bg-[#00E5FF] rounded-full"></span>
-        <span>24–48 Hour Turnaround</span>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 bg-[#00E5FF] rounded-full"></span>
-        <span>Global Shipping</span>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-              
-       <div id="footer"></div>
-      <script src="navbar.js"> </script>
-        <script src="footer.js"> </script>
+    <!-- Footer container - margin/padding explicitly removed -->
+    <div id="footer" style="margin-top: 0; padding-top: 0;"></div>
+    <script src="navbar.js"> </script>
+    <script src="footer.js"> </script>
 </body>
 </html>

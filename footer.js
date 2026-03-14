@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const footer = document.getElementById("footer");
   if (!footer) return;
     footer.innerHTML = `
-<footer class="w-full mt-16 transition-colors duration-300" style="background-color: #001f3f; color: #e2e8f0;">
+<footer class="w-full mt-16 transition-colors duration-300" style="background-color: #214f6e; color: #e2e8f0;">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid gap-8
               grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
 
@@ -10,25 +10,25 @@ document.addEventListener("DOMContentLoaded", () => {
     <div class="lg:col-span-1">
       <a href="index.html" class="flex items-center space-x-2 rtl:space-x-reverse group mb-4">
         <span class="text-xl font-bold tracking-tight">
-          <span class="text-white">Groww</span><span style="color: #00e5ff; font-weight: 700;">Print</span>
+          <span class="text-white">Print</span><span style="color: #49a8b3; font-weight: 700;">IQ</span>
         </span>
       </a>
       <p class="mt-4 text-sm text-gray-300 leading-relaxed">
-        Precision additive manufacturing for innovators, engineers, and creators. Industrial-grade 3D printing services with rapid turnaround and exceptional quality.
+        Precision additive manufacturing for innovators, engineers, and creators. Industrial-grade 3D Printing services with rapid turnaround and exceptional quality.
       </p>
 
       <!-- Social Icons with Cyan Theme -->
       <div class="mt-6 flex gap-3">
-        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-300 hover:scale-110 hover:shadow-lg" style="background: #00e5ff10; color: #00e5ff;" onmouseover="this.style.background='#00e5ff'; this.style.color='#001f3f'" onmouseout="this.style.background='#00e5ff10'; this.style.color='#00e5ff'">
+        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-300 hover:scale-110 hover:shadow-lg" style="background: #49a8b310; color: #49a8b3;" onmouseover="this.style.background='#49a8b3'; this.style.color='#214f6e'" onmouseout="this.style.background='#49a8b310'; this.style.color='#49a8b3'">
           <i class="fab fa-linkedin-in"></i>
         </a>
-        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-300 hover:scale-110 hover:shadow-lg" style="background: #00e5ff10; color: #00e5ff;" onmouseover="this.style.background='#00e5ff'; this.style.color='#001f3f'" onmouseout="this.style.background='#00e5ff10'; this.style.color='#00e5ff'">
+        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-300 hover:scale-110 hover:shadow-lg" style="background: #49a8b310; color: #49a8b3;" onmouseover="this.style.background='#49a8b3'; this.style.color='#214f6e'" onmouseout="this.style.background='#49a8b310'; this.style.color='#49a8b3'">
           <i class="fab fa-twitter"></i>
         </a>
-        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-300 hover:scale-110 hover:shadow-lg" style="background: #00e5ff10; color: #00e5ff;" onmouseover="this.style.background='#00e5ff'; this.style.color='#001f3f'" onmouseout="this.style.background='#00e5ff10'; this.style.color='#00e5ff'">
+        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-300 hover:scale-110 hover:shadow-lg" style="background: #49a8b310; color: #49a8b3;" onmouseover="this.style.background='#49a8b3'; this.style.color='#214f6e'" onmouseout="this.style.background='#49a8b310'; this.style.color='#49a8b3'">
           <i class="fab fa-github"></i>
         </a>
-        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-300 hover:scale-110 hover:shadow-lg" style="background: #00e5ff10; color: #00e5ff;" onmouseover="this.style.background='#00e5ff'; this.style.color='#001f3f'" onmouseout="this.style.background='#00e5ff10'; this.style.color='#00e5ff'">
+        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-300 hover:scale-110 hover:shadow-lg" style="background: #49a8b310; color: #49a8b3;" onmouseover="this.style.background='#49a8b3'; this.style.color='#214f6e'" onmouseout="this.style.background='#49a8b310'; this.style.color='#49a8b3'">
           <i class="fab fa-youtube"></i>
         </a>
       </div>
@@ -36,35 +36,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <!-- Quick Links -->
     <div>
-      <h3 class="text-lg font-medium mb-6 relative inline-block" style="color: #ffffff; border-bottom: 2px solid #00e5ff; padding-bottom: 8px;">Quick Links</h3>
+      <h3 class="text-lg font-medium mb-6 relative inline-block" style="color: #ffffff; border-bottom: 2px solid #49a8b3; padding-bottom: 8px;">Quick Links</h3>
       <ul class="space-y-3 text-sm mt-2">
         <li>
-          <a href="index.html" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #00e5ff;">
-            <i class="fas fa-angle-right mr-2" style="color: #00e5ff;"></i>
+          <a href="index.html" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #49a8b3;">
+            <i class="fas fa-angle-right mr-2" style="color: #49a8b3;"></i>
             Home
           </a>
         </li>
         <li>
-          <a href="about.html" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #00e5ff;">
-            <i class="fas fa-angle-right mr-2" style="color: #00e5ff;"></i>
+          <a href="about.html" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #49a8b3;">
+            <i class="fas fa-angle-right mr-2" style="color: #49a8b3;"></i>
             About
           </a>
         </li>
         <li>
-          <a href="services.html" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #00e5ff;">
-            <i class="fas fa-angle-right mr-2" style="color: #00e5ff;"></i>
+          <a href="services.html" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #49a8b3;">
+            <i class="fas fa-angle-right mr-2" style="color: #49a8b3;"></i>
             Services
           </a>
         </li>
         <li>
-          <a href="gallery.html" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #00e5ff;">
-            <i class="fas fa-angle-right mr-2" style="color: #00e5ff;"></i>
+          <a href="gallery.html" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #49a8b3;">
+            <i class="fas fa-angle-right mr-2" style="color: #49a8b3;"></i>
             Pricing
           </a>
         </li>
         <li>
-          <a href="contact.html" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #00e5ff;">
-            <i class="fas fa-angle-right mr-2" style="color: #00e5ff;"></i>
+          <a href="contact.html" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #49a8b3;">
+            <i class="fas fa-angle-right mr-2" style="color: #49a8b3;"></i>
             Contact
           </a>
         </li>
@@ -73,35 +73,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <!-- Services -->
     <div>
-      <h3 class="text-lg font-medium mb-6 relative inline-block" style="color: #ffffff; border-bottom: 2px solid #00e5ff; padding-bottom: 8px;">Printing Services</h3>
+      <h3 class="text-lg font-medium mb-6 relative inline-block" style="color: #ffffff; border-bottom: 2px solid #49a8b3; padding-bottom: 8px;">Printing Services</h3>
       <ul class="space-y-3 text-sm mt-2">
         <li>
-          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #00e5ff;">
-            <i class="fas fa-angle-right mr-2" style="color: #00e5ff;"></i>
+          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #49a8b3;">
+            <i class="fas fa-angle-right mr-2" style="color: #49a8b3;"></i>
             FDM / FFF Printing
           </a>
         </li>
         <li>
-          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #00e5ff;">
-            <i class="fas fa-angle-right mr-2" style="color: #00e5ff;"></i>
+          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #49a8b3;">
+            <i class="fas fa-angle-right mr-2" style="color: #49a8b3;"></i>
             SLA / Resin Printing
           </a>
         </li>
         <li>
-          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #00e5ff;">
-            <i class="fas fa-angle-right mr-2" style="color: #00e5ff;"></i>
+          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #49a8b3;">
+            <i class="fas fa-angle-right mr-2" style="color: #49a8b3;"></i>
             SLS / Nylon Printing
           </a>
         </li>
         <li>
-          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #00e5ff;">
-            <i class="fas fa-angle-right mr-2" style="color: #00e5ff;"></i>
+          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #49a8b3;">
+            <i class="fas fa-angle-right mr-2" style="color: #49a8b3;"></i>
             Metal 3D Printing
           </a>
         </li>
         <li>
-          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #00e5ff;">
-            <i class="fas fa-angle-right mr-2" style="color: #00e5ff;"></i>
+          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #49a8b3;">
+            <i class="fas fa-angle-right mr-2" style="color: #49a8b3;"></i>
             Post-Processing
           </a>
         </li>
@@ -110,35 +110,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <!-- Resources -->
     <div>
-      <h3 class="text-lg font-medium mb-6 relative inline-block" style="color: #ffffff; border-bottom: 2px solid #00e5ff; padding-bottom: 8px;">Resources</h3>
+      <h3 class="text-lg font-medium mb-6 relative inline-block" style="color: #ffffff; border-bottom: 2px solid #49a8b3; padding-bottom: 8px;">Resources</h3>
       <ul class="space-y-3 text-sm mt-2">
         <li>
-          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #00e5ff;">
-            <i class="fas fa-angle-right mr-2" style="color: #00e5ff;"></i>
+          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #49a8b3;">
+            <i class="fas fa-angle-right mr-2" style="color: #49a8b3;"></i>
             Material Guide
           </a>
         </li>
         <li>
-          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #00e5ff;">
-            <i class="fas fa-angle-right mr-2" style="color: #00e5ff;"></i>
+          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #49a8b3;">
+            <i class="fas fa-angle-right mr-2" style="color: #49a8b3;"></i>
             Design Guidelines
           </a>
         </li>
         <li>
-          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #00e5ff;">
-            <i class="fas fa-angle-right mr-2" style="color: #00e5ff;"></i>
+          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #49a8b3;">
+            <i class="fas fa-angle-right mr-2" style="color: #49a8b3;"></i>
             File Preparation
           </a>
         </li>
         <li>
-          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #00e5ff;">
-            <i class="fas fa-angle-right mr-2" style="color: #00e5ff;"></i>
+          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #49a8b3;">
+            <i class="fas fa-angle-right mr-2" style="color: #49a8b3;"></i>
             Client Portal
           </a>
         </li>
         <li>
-          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #00e5ff;">
-            <i class="fas fa-angle-right mr-2" style="color: #00e5ff;"></i>
+          <a href="#" class="inline-block transition-all duration-300 hover:translate-x-1" style="color: #e2e8f0; hover:color: #49a8b3;">
+            <i class="fas fa-angle-right mr-2" style="color: #49a8b3;"></i>
             FAQ
           </a>
         </li>
@@ -147,9 +147,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <!-- Newsletter & Updates -->
     <div>
-      <h3 class="text-lg font-medium mb-6 relative inline-block" style="color: #ffffff; border-bottom: 2px solid #00e5ff; padding-bottom: 8px;">Stay Updated</h3>
+      <h3 class="text-lg font-medium mb-6 relative inline-block" style="color: #ffffff; border-bottom: 2px solid #49a8b3; padding-bottom: 8px;">Stay Updated</h3>
       <p class="text-sm text-gray-300 mb-4 leading-relaxed">
-        Subscribe for new material releases, printing tips, and exclusive industry insights!
+        Subscribe for new material releases, Printing tips, and exclusive industry insights!
       </p>
 
       <form class="flex flex-col gap-3" id="newsletterForm">
@@ -157,10 +157,10 @@ document.addEventListener("DOMContentLoaded", () => {
           <input type="email"
             placeholder="Your work email"
             class="w-full px-4 py-3 rounded-lg transition-all focus:outline-none focus:ring-2"
-            style="background-color: #ffffff10; border: 1px solid #00e5ff30; color: #ffffff; placeholder: #94a3b8; focus:border-color: #00e5ff; focus:ring-color: #00e5ff20;">
+            style="background-color: #ffffff10; border: 1px solid #49a8b330; color: #ffffff; placeholder: #94a3b8; focus:border-color: #49a8b3; focus:ring-color: #49a8b320;">
           <button type="submit"
             class="w-full px-4 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg"
-            style="background: #00e5ff; color: #001f3f; font-weight: 600;">
+            style="background: #49a8b3; color: #214f6e; font-weight: 600;">
             <i class="fas fa-paper-plane mr-2"></i>
             Subscribe
           </button>
@@ -172,25 +172,25 @@ document.addEventListener("DOMContentLoaded", () => {
   </div>
 
   <!-- Bottom Bar -->
-  <div class="border-t mt-8" style="border-color: #00e5ff30;">
+  <div class="border-t mt-8" style="border-color: #49a8b330;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row gap-4 
                 justify-between items-center text-sm text-gray-300">
 
       <div class="flex items-center gap-2">
-        <div class="w-6 h-6 rounded-full flex items-center justify-center" style="background: #00e5ff;">
-          <i class="fas fa-cube text-white text-xs" style="color: #001f3f;"></i>
+        <div class="w-6 h-6 rounded-full flex items-center justify-center" style="background: #49a8b3;">
+          <i class="fas fa-cube text-white text-xs" style="color: #214f6e;"></i>
         </div>
-        <p>© 2026 GrowwPrint — Precision Additive Manufacturing</p>
+        <p>© 2026 PrintPrint — Precision Additive Manufacturing</p>
       </div>
 
       <div class="flex gap-8">
-        <a href="#" class="hover:text-cyan transition-all duration-300 hover:scale-105" style="color: #e2e8f0; hover:color: #00e5ff;">
+        <a href="#" class="hover:text-cyan transition-all duration-300 hover:scale-105" style="color: #e2e8f0; hover:color: #49a8b3;">
           Privacy Policy
         </a>
-        <a href="#" class="hover:text-cyan transition-all duration-300 hover:scale-105" style="color: #e2e8f0; hover:color: #00e5ff;">
+        <a href="#" class="hover:text-cyan transition-all duration-300 hover:scale-105" style="color: #e2e8f0; hover:color: #49a8b3;">
           Terms of Service
         </a>
-        <a href="#" class="hover:text-cyan transition-all duration-300 hover:scale-105" style="color: #e2e8f0; hover:color: #00e5ff;">
+        <a href="#" class="hover:text-cyan transition-all duration-300 hover:scale-105" style="color: #e2e8f0; hover:color: #49a8b3;">
           Print Resources
         </a>
       </div>
@@ -326,7 +326,7 @@ document.addEventListener("DOMContentLoaded", () => {
     
     /* Dark mode styles */
     .dark footer {
-      background-color: #001f3f !important;
+      background-color: #214f6e !important;
     }
     
     .dark footer .text-gray-600 {
@@ -334,7 +334,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     
     .dark footer input {
-      background-color: #001f3f !important;
+      background-color: #214f6e !important;
       color: white !important;
       border-color: #f9731640 !important;
     }
@@ -344,7 +344,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     
     .dark footer input:focus {
-      border-color: #f97316 !important;
+      border-color: #49a8b3 !important;
     }
     
     .dark footer [style*="color: #4A4A4A"] {

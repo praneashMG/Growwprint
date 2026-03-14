@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login-GrowwPrint</title>
+<title>Login-PrintIq</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="icon" href="growwpark_logo.jpg">
+    <link rel="icon" href="growwpark_logo.jpg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
 .focus-ring-cyan:focus{
 outline:none;
-box-shadow:0 0 0 4px rgba(0,229,255,.25);
-border-color:#00E5FF;
+box-shadow:0 0 0 4px rgba(73,168,179,.25);
+border-color:#49a8b3;
 }
 
 *{
@@ -29,6 +29,12 @@ right:auto;
 left:1rem;
 }
 
+/* RTL support for fixed controls */
+html[dir="rtl"] .control-wrapper {
+    right: auto;
+    left: 20px;
+}
+
 @media (max-width:1023px){
 .bureau-side{
 display:none!important;
@@ -40,27 +46,72 @@ display:none!important;
 margin-right:30px;
 }
 }
+
+/* Ensure perfect circle for control buttons */
+#rtl-toggle, #theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background-color: #0A2472;
+    border: 1px solid #49a8b3;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+#rtl-toggle i, #theme-toggle i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: #49a8b3;
+}
+
+/* controls positioned absolutely at top right corner of the page */
+.control-wrapper {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 50;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+/* make sure content doesn't hide behind fixed buttons on mobile */
+@media (max-width: 640px) {
+    .control-wrapper {
+        top: 10px;
+        right: 10px;
+    }
+    html[dir="rtl"] .control-wrapper {
+        left: 10px;
+        right: auto;
+    }
+    body {
+        padding-top: 60px;
+    }
+}
 </style>
 </head>
 
 <body class="antialiased min-h-screen flex items-center justify-center p-4 bg-white" id="theme-body">
 
-<div id="main-card" class="w-full max-w-5xl rounded-3xl overflow-hidden relative bg-white border-2 border-[#0A2472]/25">
-
-<!-- CONTROL PANEL -->
-<div id="control-panel" class="absolute top-4 right-4 z-30 flex items-center gap-2">
-
-<button id="rtl-toggle"
-class="bg-[#0A2472] border border-[#00E5FF] p-2.5 rounded-full shadow-md hover:opacity-90">
-<i class="fas fa-exchange-alt text-sm text-[#00E5FF]"></i>
-</button>
-
-<button id="theme-toggle"
-class="bg-[#0A2472] border border-[#00E5FF] p-2.5 rounded-full shadow-md hover:opacity-90">
-<i id="theme-icon" class="fas fa-moon text-sm text-[#00E5FF]"></i>
-</button>
-
+<!-- CONTROLS - fixed at top right corner of the page -->
+<div class="control-wrapper">
+    <button id="rtl-toggle" class="hover:scale-105 transition-transform">
+        <i class="fas fa-exchange-alt text-sm"></i>
+    </button>
+    <button id="theme-toggle" class="hover:scale-105 transition-transform">
+        <i id="theme-icon" class="fas fa-moon text-sm"></i>
+    </button>
 </div>
+
+<div id="main-card" class="w-full max-w-5xl rounded-3xl overflow-hidden relative bg-white border-2 border-[#0A2472]/25">
 
 <div class="flex flex-col lg:flex-row">
 
@@ -69,7 +120,7 @@ class="bg-[#0A2472] border border-[#00E5FF] p-2.5 rounded-full shadow-md hover:o
 
 <div class="flex justify-center mb-6">
 <a href="index.html" class="logo text-2xl font-bold">
-<span class="text-white">Groww<span class="text-[#00E5FF]">Print</span></span>
+<span class="text-white">Print<span class="text-[#49a8b3]">IQ</span></span>
 </a>
 </div>
 
@@ -78,53 +129,53 @@ Welcome Back ! User
 </h2>
 
 <p id="login-subtitle" class="text-blue-200 text-center mb-6">
-Continue your printing 
+Continue your Printing 
 </p>
 
 <form class="space-y-5">
 
 <div>
 <label id="email-label" class="text-blue-200 text-sm">
-<i class="fas fa-envelope text-[#00E5FF]"></i> work email
+<i class="fas fa-envelope text-[#49a8b3]"></i> work email
 </label>
 
 <input id="email-input"
 type="email"
-placeholder="engineer@printlab.com"
-class="w-full mt-2 px-4 py-3 border rounded-xl bg-white/10 border-[#00E5FF]/30 text-white focus-ring-cyan">
+placeholder="engineer@Printlab.com"
+class="w-full mt-2 px-4 py-3 border rounded-xl bg-white/10 border-[#49a8b3]/30 text-white focus-ring-cyan">
 </div>
 
 <div>
 <label id="password-label" class="text-blue-200 text-sm">
-<i class="fas fa-lock text-[#00E5FF]"></i> password
+<i class="fas fa-lock text-[#49a8b3]"></i> password
 </label>
 
 <input id="password-input"
 type="password"
 placeholder="········"
-class="w-full mt-2 px-4 py-3 border rounded-xl bg-white/10 border-[#00E5FF]/30 text-white focus-ring-cyan">
+class="w-full mt-2 px-4 py-3 border rounded-xl bg-white/10 border-[#49a8b3]/30 text-white focus-ring-cyan">
 </div>
 
 <div class="flex justify-between text-sm">
 
 <label id="remember-label" class="flex items-center gap-2 text-blue-200">
-<input type="checkbox" class="accent-[#00E5FF]">
-keep session
+<input type="checkbox" class="accent-[#49a8b3]">
+Remember me
 </label>
 
-<a id="forgot-link" href="#" class="text-blue-300 hover:text-[#00E5FF]">
-reset?
+<a id="forgot-link" href="#" class="text-blue-300 hover:text-[#49a8b3]">
+Forgot Password
 </a>
 
 </div>
 
 <button id="login-btn"
-class="w-full bg-[#00E5FF] text-[#0A2472] py-3 rounded-xl font-semibold hover:bg-[#00E5FF]/90">
+class="w-full bg-[#49a8b3] text-[#0A2472] py-3 rounded-xl font-semibold hover:bg-[#49a8b3]/90">
 <i class="fas fa-print"></i> Login
 </button>
 
 <div class="relative my-6">
-<div class="border-t border-[#00E5FF]/30"></div>
+<div class="border-t border-[#49a8b3]/30"></div>
 <span id="or-divider"
 class="absolute left-1/2 -translate-x-1/2 -top-3 bg-[#0A2472] px-3 text-blue-200 text-sm">
 or via network
@@ -133,19 +184,19 @@ or via network
 
 <div class="flex gap-3">
 
-<button class="social-btn flex-1 border border-[#00E5FF]/50 py-3 rounded-xl text-blue-200">
-<i class="fab fa-microsoft text-[#00E5FF]"></i> Microsoft
+<button class="social-btn flex-1 border border-[#49a8b3]/50 py-3 rounded-xl text-blue-200">
+<i class="fab fa-microsoft text-[#49a8b3]"></i> Microsoft
 </button>
 
-<button class="social-btn flex-1 border border-[#00E5FF]/50 py-3 rounded-xl text-blue-200">
-<i class="fab fa-google text-[#00E5FF]"></i> Google
+<button class="social-btn flex-1 border border-[#49a8b3]/50 py-3 rounded-xl text-blue-200">
+<i class="fab fa-google text-[#49a8b3]"></i> Google
 </button>
 
 </div>
 
 <p id="signup-text" class="text-center text-blue-200 pt-3">
-New to GrowwPrint?
-<a href="signup.html" class="text-[#00E5FF] font-bold">Create an account</a>
+New to PrintIQ?
+<a href="signup.html" class="text-[#49a8b3] font-bold">Create an account</a>
 </p>
 
 </form>
@@ -153,14 +204,14 @@ New to GrowwPrint?
 
 <!-- RIGHT PANEL -->
 <div class="bureau-side w-full lg:w-1/2 p-6 sm:p-8 md:p-10 flex flex-col justify-center relative overflow-hidden"
-style="background: linear-gradient(155deg, #0A2472 0%, #003153 60%, #00E5FF 220%);">
+style="background: linear-gradient(155deg, #0A2472 0%, #003153 60%, #49a8b3 220%);">
 
 <!-- background pattern -->
 <div class="absolute inset-0 opacity-20 pointer-events-none">
 <svg width="100%" height="100%" viewBox="0 0 400 400">
 <defs>
 <pattern id="grid" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-<path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00E5FF" stroke-width="1.5" stroke-opacity="0.5"/>
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="#49a8b3" stroke-width="1.5" stroke-opacity="0.5"/>
 </pattern>
 </defs>
 <rect width="100%" height="100%" fill="url(#grid)" />
@@ -170,9 +221,9 @@ style="background: linear-gradient(155deg, #0A2472 0%, #003153 60%, #00E5FF 220%
 <div class="relative z-10 text-white">
 
 <!-- badge -->
-<div class="inline-block px-4 py-2 rounded-full border border-[#00E5FF] bg-[#0A2472]/60 backdrop-blur-sm mb-6">
+<div class="inline-block px-4 py-2 rounded-full border border-[#49a8b3] bg-[#0A2472]/60 backdrop-blur-sm mb-6">
 <span class="text-sm font-medium tracking-wider">
-<i class="fas fa-cubes mr-1 text-[#00E5FF]"></i> industrial SLA/SLS
+<i class="fas fa-cubes mr-1 text-[#49a8b3]"></i> industrial SLA/SLS
 </span>
 </div>
 
@@ -185,30 +236,30 @@ Ready to Print
 <div class="space-y-4 text-base sm:text-lg mb-8 max-w-md text-white/90">
 
 <p class="flex items-start gap-2">
-<i class="fas fa-check-circle mt-1 text-[#00E5FF]"></i>
+<i class="fas fa-check-circle mt-1 text-[#49a8b3]"></i>
 <span>Live filament tracking · 12+ materials</span>
 </p>
 
 <p class="flex items-start gap-2">
-<i class="fas fa-check-circle mt-1 text-[#00E5FF]"></i>
+<i class="fas fa-check-circle mt-1 text-[#49a8b3]"></i>
 <span>Automated quoting & slicing profiles</span>
 </p>
 
 <p class="flex items-start gap-2">
-<i class="fas fa-check-circle mt-1 text-[#00E5FF]"></i>
-<span>Remote print queue & camera feed</span>
+<i class="fas fa-check-circle mt-1 text-[#49a8b3]"></i>
+<span>Remote Print queue & camera feed</span>
 </p>
 
 <p class="flex items-start gap-2">
-<i class="fas fa-check-circle mt-1 text-[#00E5FF]"></i>
+<i class="fas fa-check-circle mt-1 text-[#49a8b3]"></i>
 <span>Client portal · revision history</span>
 </p>
 
 </div>
 
 <!-- rating -->
-<div class="bg-[#0A2472]/40 backdrop-blur-md inline-block px-6 py-3 rounded-full text-white font-medium shadow-xl border border-[#00E5FF]/60">
-<i class="fas fa-star text-[#00E5FF] mr-2"></i>
+<div class="bg-[#0A2472]/40 backdrop-blur-md inline-block px-6 py-3 rounded-full text-white font-medium shadow-xl border border-[#49a8b3]/60">
+<i class="fas fa-star text-[#49a8b3] mr-2"></i>
 4.9 · 350+ service bureaus
 </div>
 
@@ -253,7 +304,7 @@ themeIcon.classList.replace("fa-sun","fa-moon");
 
 }
 
-localStorage.setItem("printTheme",dark);
+localStorage.setItem("PrintTheme",dark);
 
 }
 
@@ -269,12 +320,12 @@ const dir=html.getAttribute("dir")==="rtl"?"ltr":"rtl";
 
 html.setAttribute("dir",dir);
 
-localStorage.setItem("printRTL",dir);
+localStorage.setItem("PrintRTL",dir);
 
 });
 
-const savedTheme=localStorage.getItem("printTheme")==="true";
-const savedRTL=localStorage.getItem("printRTL");
+const savedTheme=localStorage.getItem("PrintTheme")==="true";
+const savedRTL=localStorage.getItem("PrintRTL");
 
 if(savedTheme) applyTheme(true);
 if(savedRTL) html.setAttribute("dir",savedRTL);

@@ -3,25 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User-GrowwPrint</title>
+    <title>User-PrintPrint</title>
     <script src="https://cdn.tailwindcss.com"></script>
-       <link rel="icon" href="growwpark_logo.jpg">
+    <link rel="icon" href="growwpark_logo.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>tailwind.config = { darkMode: 'class' }</script>
-  <style>
-        /* ----- NAVY BLUE & ELECTRIC CYAN THEME ----- */
+    <style>
+        /* ----- NAVY BLUE & CYAN THEME ----- */
         :root {
-            --navy: #0A2472;
-            --cyan: #00E5FF;
-            --navy-light: #0A247220;
-            --cyan-light: #00E5FF20;
-            --card-border: #00E5FF40;
+            --navy: #366c91;
+            --cyan: #49a8b3;
+            --navy-light: #366c9120;
+            --cyan-light: #49a8b320;
+            --card-border: #49a8b340;
         }
         
         body {
             background-color: #f5f7fc;
             transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        /* Page transitions */
+        .page-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        .page-content.active-page {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         .bg-navy { background-color: var(--navy); }
@@ -103,7 +119,7 @@
         .sidebar-transition { transition: transform 0.3s ease-in-out; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .dash-card { transition: transform 0.2s, box-shadow 0.2s; }
-        .dash-card:hover { transform: translateY(-2px); box-shadow: 0 20px 25px -5px rgba(0,229,255,0.15); }
+        .dash-card:hover { transform: translateY(-2px); box-shadow: 0 20px 25px -5px rgba(73,168,179,0.15); }
         
         .overlay {
             position: fixed; top:0; left:0; width:100%; height:100%;
@@ -122,12 +138,63 @@
         .dark-active { background: #1e2a3a !important; color: var(--cyan) !important; border-color: var(--cyan) !important; }
 
         /* progress bars - cyan */
-        .progress-cyan { background: linear-gradient(90deg, var(--cyan), #7ae9ff); }
+        .progress-cyan { background: linear-gradient(90deg, var(--cyan), #7ad4e0); }
 
         /* badges */
         .badge-cyan { background: var(--cyan-light); color: var(--cyan); border: 1px solid var(--card-border); }
         .badge-navy { background: var(--navy-light); color: var(--navy); border: 1px solid var(--navy); }
+        .badge-success { background: #28a74520; color: #28a745; border: 1px solid #28a74540; }
+        .badge-warning { background: #ffc10720; color: #ffc107; border: 1px solid #ffc10740; }
+        .badge-danger { background: #dc354520; color: #dc3545; border: 1px solid #dc354540; }
         body.dark-mode .badge-navy { background: #333333; color: #ffffff; border-color: var(--cyan); }
+
+        /* Timeline styles */
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--cyan);
+        }
+        
+        .timeline-item:after {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--cyan);
+        }
+        
+        body.rtl-mode .timeline-item {
+            padding-left: 0;
+            padding-right: 30px;
+        }
+        
+        body.rtl-mode .timeline-item:before {
+            left: auto;
+            right: 0;
+        }
+        
+        body.rtl-mode .timeline-item:after {
+            left: auto;
+            right: -4px;
+        }
+
+        /* Deadline urgency colors */
+        .deadline-urgent { color: #dc3545; }
+        .deadline-warning { color: #ffc107; }
+        .deadline-normal { color: #28a745; }
 
         @media(max-width:1024px) { .organizer-side-desktop { display:none; } }
         @media (min-width: 480px) { .xs\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -141,77 +208,82 @@
     <!-- MAIN DASHBOARD LAYOUT -->
     <div class="flex h-screen overflow-hidden bg-gray-50/80 relative">
         
-        <!-- ============ SIDEBAR (NAVY BLUE) ============= -->
-        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 w-72 flex-shrink-0 bg-[#0A2472] shadow-2xl flex flex-col h-full border-r z-50 sidebar-transition lg:translate-x-0 -translate-x-full" style="border-color: #00E5FF40;">
+        <!-- ============ SIDEBAR ============= -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 w-72 flex-shrink-0 bg-[#366c91] shadow-2xl flex flex-col h-full border-r z-50 sidebar-transition lg:translate-x-0 -translate-x-full" style="border-color: #49a8b340;">
             
             <!-- logo area -->
             <div class="px-6 pt-8 pb-4 flex items-center justify-between">
                 <div class="flex items-center text-xl font-bold space-x-2">
-                   <a href="index.html" class="text-white"> <span class="text-xl font-bold text-white">Groww<span style="color: #00E5FF;">Print</span></span></a>
+                   <a href="index.html" class="text-white"> <span class="text-xl font-bold text-white">Print<span style="color: #49a8b3;">IQ</span></span></a>
                 </div>
                 <!-- close sidebar (mobile) -->
-                <button id="closeSidebarBtn" class="lg:hidden w-8 h-8 rounded-full flex items-center justify-center" style="background: #00E5FF20; color: #00E5FF;">
+                <button id="closeSidebarBtn" class="lg:hidden w-8 h-8 rounded-full flex items-center justify-center" style="background: #49a8b320; color: #49a8b3;">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
 
             <!-- MOBILE TOGGLE BUTTONS INSIDE SIDEBAR (only mobile) -->
-            <div class="lg:hidden px-6 py-4 flex items-center gap-3 border-b" style="border-color: #00E5FF40;">
+            <div class="lg:hidden px-6 py-4 flex items-center gap-3 border-b" style="border-color: #49a8b340;">
                 <span class="text-sm font-medium text-blue-200 mr-2">Settings:</span>
-                <button id="mobileRtlToggleBtn" class="toggle-base border" style="background: #00E5FF20; color: #00E5FF; border-color: #00E5FF40;">
+                <button id="mobileRtlToggleBtn" class="toggle-base border" style="background: #49a8b320; color: #49a8b3; border-color: #49a8b340;">
                     <i class="fas fa-arrow-right-arrow-left text-lg"></i>
                 </button>
-                <button id="mobileDarkToggleBtn" class="toggle-base border" style="background: #00E5FF20; color: #00E5FF; border-color: #00E5FF40;">
+                <button id="mobileDarkToggleBtn" class="toggle-base border" style="background: #49a8b320; color: #49a8b3; border-color: #49a8b340;">
                     <i class="fas fa-moon text-lg"></i>
                 </button>
             </div>
 
-            <!-- navigation menu -->
+            <!-- navigation menu with page links -->
             <nav class="mt-2 flex-1 px-4 space-y-1.5 overflow-y-auto no-scrollbar">
-                <a href="#" class="flex items-center px-4 py-3.5 text-sm font-semibold rounded-2xl border-l-4" style="background: #00E5FF20; color: #00E5FF; border-left-color: #00E5FF;">
-                    <i class="fas fa-cube w-6 text-lg"></i>
+                <a href="#" onclick="showPage('dashboard'); return false;" class="nav-link flex items-center px-4 py-3.5 text-sm font-semibold rounded-2xl border-l-4 transition-all" data-page="dashboard" style="background: #49a8b320; color: #49a8b3; border-left-color: #49a8b3;">
+                    <i class="fas fa-cube w-6 text-lg text-white"></i>
                     <span class="ml-3 text-white">Dashboard</span>
-                    <span class="ml-auto text-xs px-2 py-1 rounded-full" style="background: #00E5FF20; color: #00E5FF;">8</span>
+                    <span class="ml-auto text-xs px-2 py-1 rounded-full" style="background: #49a8b320; color: #fdffff;">8</span>
                 </a>
-                <a href="#" class="flex items-center px-4 py-3.5 text-sm font-medium text-blue-200 rounded-2xl hover:bg-[#00E5FF20] hover:text-[#00E5FF] transition">
-                    <i class="fas fa-print w-6 text-lg"></i>
+                <a href="#" onclick="showPage('printqueue'); return false;" class="nav-link flex items-center px-4 py-3.5 text-sm font-medium text-blue-200 rounded-2xl hover:bg-[#49a8b320] hover:text-[#49a8b3] transition" data-page="printqueue">
+                    <i class="fas fa-print w-6 text-lg text-white"></i>
                     <span class="ml-3 text-white">Print Queue</span>
+                    <span class="ml-auto text-xs px-2 py-1 rounded-full badge-cyan"style="background: #49a8b320; color: #fdffff;">6</span>
                 </a>
-                <a href="#" class="flex items-center px-4 py-3.5 text-sm font-medium text-blue-200 rounded-2xl hover:bg-[#00E5FF20] hover:text-[#00E5FF] transition">
-                    <i class="fas fa-users w-6 text-lg"></i>
+                <a href="#" onclick="showPage('clients'); return false;" class="nav-link flex items-center px-4 py-3.5 text-sm font-medium text-blue-200 rounded-2xl hover:bg-[#49a8b320] hover:text-[#49a8b3] transition" data-page="clients">
+                    <i class="fas fa-users w-6 text-lg text-white"></i>
                     <span class="ml-3 text-white">Clients</span>
-                    <span class="ml-auto text-xs px-2 py-1 rounded-full badge-cyan">23</span>
+                    <span class="ml-auto text-xs px-2 py-1 rounded-full badge-cyan" style="background: #49a8b320; color: #fdffff;">23</span>
                 </a>
-                <a href="#" class="flex items-center px-4 py-3.5 text-sm font-medium text-blue-200 rounded-2xl hover:bg-[#00E5FF20] hover:text-[#00E5FF] transition">
-                    <i class="fas fa-boxes w-6 text-lg"></i>
+                <a href="#" onclick="showPage('materials'); return false;" class="nav-link flex items-center px-4 py-3.5 text-sm font-medium text-blue-200 rounded-2xl hover:bg-[#49a8b320] hover:text-[#49a8b3] transition" data-page="materials">
+                    <i class="fas fa-boxes w-6 text-lg text-white"></i>
                     <span class="ml-3 text-white">Materials</span>
                 </a>
-                <a href="#" class="flex items-center px-4 py-3.5 text-sm font-medium text-blue-200 rounded-2xl hover:bg-[#00E5FF20] hover:text-[#00E5FF] transition">
-                    <i class="fas fa-chart-line w-6 text-lg"></i>
+                <a href="#" onclick="showPage('analytics'); return false;" class="nav-link flex items-center px-4 py-3.5 text-sm font-medium text-blue-200 rounded-2xl hover:bg-[#49a8b320] hover:text-[#49a8b3] transition" data-page="analytics">
+                    <i class="fas fa-chart-line w-6 text-lg text-white"></i>
                     <span class="ml-3 text-white">Analytics</span>
                 </a>
-                <a href="#" class="flex items-center px-4 py-3.5 text-sm font-medium text-blue-200 rounded-2xl hover:bg-[#00E5FF20] hover:text-[#00E5FF] transition">
-                    <i class="fas fa-cog w-6 text-lg"></i>
+                <a href="#" onclick="showPage('settings'); return false;" class="nav-link flex items-center px-4 py-3.5 text-sm font-medium text-blue-200 rounded-2xl hover:bg-[#49a8b320] hover:text-[#49a8b3] transition" data-page="settings">
+                    <i class="fas fa-cog w-6 text-lg text-white"></i>
                     <span class="ml-3 text-white">Settings</span>
                 </a>
-                <div class="border-t my-4" style="border-color: #00E5FF40;"></div>
-                <a href="login.html" class="flex items-center px-4 py-3.5 text-sm font-medium text-blue-200 rounded-2xl hover:bg-[#00E5FF20]">
-                    <i class="fas fa-sign-out w-6 text-blue-200"></i>
+                <a href="#" onclick="showPage('history'); return false;" class="nav-link flex items-center px-4 py-3.5 text-sm font-medium text-blue-200 rounded-2xl hover:bg-[#49a8b320] hover:text-[#49a8b3] transition" data-page="history">
+                    <i class="fas fa-history w-6 text-lg text-white"></i>
+                    <span class="ml-3 text-white">History</span>
+                </a>
+                <div class="border-t my-4" style="border-color: #49a8b340;"></div>
+                <a href="login.html" class="flex items-center px-4 py-3.5 text-sm font-medium text-blue-200 rounded-2xl hover:bg-[#49a8b320]">
+                    <i class="fas fa-sign-out w-6 text-white"></i>
                     <span class="ml-3 text-white">Log out</span>
                 </a>
             </nav>
 
             <!-- profile summary -->
-            <div class="border-t p-5 mt-2 flex items-center" style="border-color: #00E5FF40;">
+            <div class="border-t p-5 mt-2 flex items-center" style="border-color: #49a8b340;">
                 <div class="relative">
-                    <img src="images\profile2.jpg" alt="profile" class="w-11 h-11 rounded-full object-cover border-2" style="border-color: #00E5FF;">
-                    <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-cyan-500 border-2 border-white rounded-full" style="background: #00E5FF;"></span>
+                    <img src="images\profile2.jpg" alt="profile" class="w-11 h-11 rounded-full object-cover border-2" style="border-color: #49a8b3;" onerror="this.src='https://via.placeholder.com/44'">
+                    <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-cyan-500 border-2 border-white rounded-full" style="background: #49a8b3;"></span>
                 </div>
                 <div class="ml-3">
                     <p class="text-sm font-semibold text-white">Alex Rivera</p>
-                    <p class="text-xs text-blue-200">print specialist · 38 jobs</p>
+                    <p class="text-xs text-blue-200">Print specialist · 38 jobs</p>
                 </div>
-                <i class="fas fa-ellipsis ml-auto" style="color: #00E5FF;"></i>
+                <i class="fas fa-ellipsis ml-auto text-white"></i>
             </div>
         </aside>
 
@@ -219,289 +291,1132 @@
         <main class="flex-1 flex flex-col overflow-y-auto w-full lg:w-auto transition-colors">
             
             <!-- HEADER with toggles & hamburger -->
-            <header class="bg-white/90 backdrop-blur-sm border-b px-4 sm:px-6 py-3 sticky top-0 z-30 flex items-center justify-between shadow-sm" style="border-color: #00E5FF40;">
+            <header class="bg-white/90 backdrop-blur-sm border-b px-4 sm:px-6 py-3 sticky top-0 z-30 flex items-center justify-between shadow-sm" style="border-color: #49a8b340;">
                 
                 <!-- left: welcome -->
                 <div class="flex items-center gap-2">
-                    <h1 class="text-lg sm:text-xl font-semibold text-gray-800">User Dashboard</h1>
+                    <h1 id="pageTitle" class="text-lg sm:text-xl font-semibold text-gray-800">User Dashboard</h1>
                 </div>
 
                 <!-- right: desktop toggles + hamburger -->
                 <div class="flex items-center gap-2 sm:gap-3">
                     <!-- DESKTOP TOGGLES -->
                     <div class="hidden lg:flex items-center gap-2">
-                        <button id="desktopRtlToggleBtn" class="toggle-base border" style="background: #00E5FF20; color: #00E5FF; border-color: #00E5FF40;">
+                        <button id="desktopRtlToggleBtn" class="toggle-base border" style="background: #49a8b320; color: #49a8b3; border-color: #49a8b340;">
                             <i class="fas fa-arrow-right-arrow-left text-lg"></i>
                         </button>
-                        <button id="desktopDarkToggleBtn" class="toggle-base border" style="background: #00E5FF20; color: #00E5FF; border-color: #00E5FF40;">
+                        <button id="desktopDarkToggleBtn" class="toggle-base border" style="background: #49a8b320; color: #49a8b3; border-color: #49a8b340;">
                             <i class="fas fa-moon text-lg"></i>
                         </button>
                     </div>
                     
                     <!-- HAMBURGER (mobile only) -->
-                    <button id="hamburgerBtn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl text-white border transition shadow-md" style="background: #00E5FF; border-color: #00E5FF;">
+                    <button id="hamburgerBtn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl text-white border transition shadow-md" style="background: #49a8b3; border-color: #49a8b3;">
                         <i class="fas fa-bars text-xl"></i>
                     </button>
                 </div>
             </header>
 
-            <!-- ========== DASHBOARD CARDS ========== -->
-            <div class="p-4 sm:p-5 md:p-6 lg:p-7 space-y-5 sm:space-y-7">
+            <!-- ========== PAGE CONTENT CONTAINER ========== -->
+            <div class="p-4 sm:p-5 md:p-6 lg:p-7">
                 
-                <!-- quick stats (navy/cyan theme) -->
-                <div class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                    <div class="dash-card bg-white rounded-3xl p-4 sm:p-5 flex items-center shadow-lg">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center" style="background: #00E5FF20;">
-                            <i class="fas fa-print text-2xl text-black dark:text-white"></i>
-                        </div>
-                        <div class="ml-3 sm:ml-4">
-                            <p class="text-lg sm:text-xl font-bold text-gray-800">6</p>
-                        </div>
-                    </div>
-                    <div class="dash-card bg-white rounded-3xl p-4 sm:p-5 flex items-center shadow-lg">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center" style="background: #00E5FF20;">
-                            <i class="fas fa-clock text-2xl text-black dark:text-white" ></i>
-                        </div>
-                        <div class="ml-3 sm:ml-4">
-                            <p class="text-lg sm:text-xl font-bold text-gray-800">12</p>
-                        </div>
-                    </div>
-                    <div class="dash-card bg-white rounded-3xl p-4 sm:p-5 flex items-center shadow-lg">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center" style="background: #00E5FF20;">
-                            <i class="fas fa-cube text-2xl text-black dark:text-white"></i>
-                        </div>
-                        <div class="ml-3 sm:ml-4">
-                            <p class="text-lg sm:text-xl font-bold text-gray-800">42kg</p>
-                        </div>
-                    </div>
-                    <div class="dash-card bg-white rounded-3xl p-4 sm:p-5 flex items-center shadow-lg">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center" style="background: #00E5FF20;">
-                            <i class="fas fa-dollar-sign text-2xl text-black dark:text-white"></i>
-                        </div>
-                        <div class="ml-3 sm:ml-4">
-                            <p class="text-lg sm:text-xl font-bold text-gray-800">$8,420</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- print queue + recent jobs -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
-                    <!-- today's print queue -->
-                    <div class="lg:col-span-2 bg-white rounded-3xl p-4 sm:p-5 shadow-lg dash-card">
-                        <div class="flex items-center justify-between mb-4">
-                            <h2 class="font-bold text-gray-800 flex items-center gap-2 text-sm sm:text-base">
-                                Active Print Queue
-                            </h2>
-                            <a href="#" class="text-xs sm:text-sm font-medium" style="color: #00E5FF;">view all <i class="fas fa-arrow-right ml-1 text-xs"></i></a>
-                        </div>
-                        
-                        <div class="space-y-4">
-                            <!-- job 1 -->
-                            <div class="flex items-center justify-between pb-2">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: #00E5FF20;">
-                                        <i class="fas fa-cube text-black dark:text-white" ></i>
-                                    </div>
-                                    <div>
-                                        <p class="font-semibold text-gray-800 text-sm">Prototype - Automotive</p>
-                                        <p class="text-xs text-gray-500">Client: Tesla · SLA · 6h left</p>
-                                    </div>
-                                </div>
-                                <div class="text-right">
-                                    <span class="text-xs badge-cyan px-2 py-0.5">75%</span>
-                                </div>
-                            </div>
-                            <!-- job 2 -->
-                            <div class="flex items-center justify-between pb-2">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: #00E5FF20;">
-                                        <i class="fas fa-cubes text-black dark:text-white"></i>
-                                    </div>
-                                    <div>
-                                        <p class="font-semibold text-gray-800 text-sm">Medical Implant</p>
-                                        <p class="text-xs text-gray-500">Client: Stryker · SLS · 2h left</p>
-                                    </div>
-                                </div>
-                                <div class="text-right">
-                                    <span class="text-xs badge-cyan px-2 py-0.5">92%</span>
-                                </div>
-                            </div>
-                            <!-- job 3 -->
+                <!-- DASHBOARD PAGE - EXPANDED WITH 5 NEW SECTIONS -->
+                <div id="dashboardPage" class="page-content active-page space-y-5 sm:space-y-7">
+                    <!-- Row 1: Quick Stats (enhanced with more metrics) -->
+                    <div class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                        <div class="dash-card bg-white rounded-3xl p-4 sm:p-5 shadow-lg">
                             <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: #00E5FF20;">
-                                        <i class="fas fa-shapes text-black dark:text-white" ></i>
+                                <div>
+                                    <p class="text-2xl sm:text-2xl font-bold text-gray-800">6</p>
+                                    <p class="text-xs text-gray-500 mt-1">Active Jobs</p>
+                                    <p class="text-xs text-green-600 mt-1">↑ 2 from yesterday</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: #49a8b320;">
+                                    <i class="fas fa-print text-2xl text-[#366c91]"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dash-card bg-white rounded-3xl p-4 sm:p-5 shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-2xl sm:text-2xl font-bold text-gray-800">12</p>
+                                    <p class="text-xs text-gray-500 mt-1">In Queue</p>
+                                    <p class="text-xs text-gray-500 mt-1">Est. wait: 4.5h</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: #49a8b320;">
+                                    <i class="fas fa-clock text-2xl text-[#366c91]"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dash-card bg-white rounded-3xl p-4 sm:p-5 shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-2xl sm:text-2xl font-bold text-gray-800">42kg</p>
+                                    <p class="text-xs text-gray-500 mt-1">Material Used</p>
+                                    <p class="text-xs text-red-600 mt-1">2 materials low</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: #49a8b320;">
+                                    <i class="fas fa-cube text-2xl text-[#366c91]"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dash-card bg-white rounded-3xl p-4 sm:p-5 shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-2xl sm:text-2xl font-bold text-gray-800">$8,420</p>
+                                    <p class="text-xs text-gray-500 mt-1">Monthly Revenue</p>
+                                    <p class="text-xs text-green-600 mt-1">↑ 15% vs last month</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: #49a8b320;">
+                                    <i class="fas fa-dollar-sign text-2xl text-[#366c91]"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Row 2: Active Print Queue (expanded) + Recent Clients (expanded) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
+                        <div class="lg:col-span-2 bg-white rounded-3xl p-4 sm:p-5 shadow-lg dash-card">
+                            <div class="flex items-center justify-between mb-4">
+                                <h2 class="font-bold text-gray-800">Active Print Queue</h2>
+                                <a href="#" onclick="showPage('printqueue'); return false;" class="text-xs font-medium" style="color: #49a8b3;">view all</a>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between pb-3 border-b" style="border-color: #49a8b320;">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: #49a8b320;">
+                                            <i class="fas fa-cube text-[#366c91]"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-gray-800 text-sm">Prototype - Automotive</p>
+                                            <p class="text-xs text-gray-500">Tesla · SLA · Started 2h ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-xs badge-cyan px-2 py-0.5">75%</span>
+                                        <p class="text-xs text-gray-500 mt-1">6h left</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between pb-3 border-b" style="border-color: #49a8b320;">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: #49a8b320;">
+                                            <i class="fas fa-cubes text-[#366c91]"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-gray-800 text-sm">Medical Implant</p>
+                                            <p class="text-xs text-gray-500">Stryker · SLS · Started 4h ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-xs badge-cyan px-2 py-0.5">92%</span>
+                                        <p class="text-xs text-gray-500 mt-1">2h left</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between pb-2">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: #49a8b320;">
+                                            <i class="fas fa-building text-[#366c91]"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-gray-800 text-sm">Architectural Model</p>
+                                            <p class="text-xs text-gray-500">Foster+ · FDM · Started 1h ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-xs badge-cyan px-2 py-0.5">34%</span>
+                                        <p class="text-xs text-gray-500 mt-1">12h left</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 pt-2 flex gap-2">
+                                <button class="flex-1 py-2 rounded-xl text-sm font-medium transition" style="background: #49a8b320; color: #366c91;" onclick="showPage('printqueue'); return false;">
+                                    <i class="fas fa-plus mr-2"></i> Add to queue
+                                </button>
+                                <button class="px-4 py-2 rounded-xl text-sm font-medium transition" style="background: #49a8b3; color: white;">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent clients (expanded) -->
+                        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg dash-card">
+                            <div class="flex items-center justify-between mb-3">
+                                <h2 class="font-bold text-gray-800">Recent Clients</h2>
+                                <span class="text-xs bg-green-100 text-green-600 px-2 py-1 rounded-full">+3 today</span>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-2 p-2 hover:bg-gray-50 rounded-xl transition">
+                                    <img src="images\profile1.jpg" class="w-8 h-8 rounded-full border-2" style="border-color: #49a8b3;" onerror="this.src='https://via.placeholder.com/32'">
+                                    <div>
+                                        <span class="text-sm font-medium text-gray-800">Sophia Chen</span>
+                                        <p class="text-xs text-gray-500">New order: Dental molds</p>
+                                    </div>
+                                    <span class="ml-auto text-xs text-gray-500">just now</span>
+                                </div>
+                                <div class="flex items-center gap-2 p-2 hover:bg-gray-50 rounded-xl transition">
+                                    <img src="images\profile2.jpg" class="w-8 h-8 rounded-full border-2" style="border-color: #49a8b3;" onerror="this.src='https://via.placeholder.com/32'">
+                                    <div>
+                                        <span class="text-sm font-medium text-gray-800">James Miller</span>
+                                        <p class="text-xs text-gray-500">Prototype revision</p>
+                                    </div>
+                                    <span class="ml-auto text-xs text-gray-500">2h ago</span>
+                                </div>
+                                <div class="flex items-center gap-2 p-2 hover:bg-gray-50 rounded-xl transition">
+                                    <img src="images\profile3.jpg" class="w-8 h-8 rounded-full border-2" style="border-color: #49a8b3;" onerror="this.src='https://via.placeholder.com/32'">
+                                    <div>
+                                        <span class="text-sm font-medium text-gray-800">Emma Garcia</span>
+                                        <p class="text-xs text-gray-500">Quote requested</p>
+                                    </div>
+                                    <span class="ml-auto text-xs text-gray-500">yesterday</span>
+                                </div>
+                                <div class="flex items-center gap-2 p-2 hover:bg-gray-50 rounded-xl transition">
+                                    <img src="images\profile4.jpg" class="w-8 h-8 rounded-full border-2" style="border-color: #49a8b3;" onerror="this.src='https://via.placeholder.com/32'">
+                                    <div>
+                                        <span class="text-sm font-medium text-gray-800">David Kim</span>
+                                        <p class="text-xs text-gray-500">Order placed</p>
+                                    </div>
+                                    <span class="ml-auto text-xs text-gray-500">yesterday</span>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button class="w-full py-2 rounded-xl text-sm font-medium transition" style="background: #49a8b320; color: #366c91;" onclick="showPage('clients'); return false;">
+                                    View all clients (23)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Material levels (expanded) + Printer status (expanded) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
+                        <div class="lg:col-span-2 bg-white rounded-3xl p-4 sm:p-5 border shadow-lg dash-card">
+                            <div class="flex items-center justify-between mb-3">
+                                <h2 class="font-bold text-gray-800">Material Levels</h2>
+                                <span class="text-xs badge-warning px-3 py-1">2 low stock</span>
+                            </div>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between items-center mb-1">
+                                        <div>
+                                            <span class="text-sm font-medium">PLA Filament (1.75mm)</span>
+                                            <p class="text-xs text-gray-500">Black, White, Red</p>
+                                        </div>
+                                        <span class="text-xs text-red-600 font-semibold">18% · 2.5kg left</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-gray-200 rounded-full">
+                                        <div class="progress-cyan h-2.5 rounded-full" style="width:18%"></div>
+                                    </div>
+                                    <p class="text-xs text-red-600 mt-1">⚠️ Reorder soon - 3 days remaining</p>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-1">
+                                        <div>
+                                            <span class="text-sm font-medium">Resin (SLA - Clear)</span>
+                                            <p class="text-xs text-gray-500">Standard, Tough, Flexible</p>
+                                        </div>
+                                        <span class="text-xs text-red-600 font-semibold">7% · 0.7L left</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-gray-200 rounded-full">
+                                        <div class="progress-cyan h-2.5 rounded-full" style="width:7%"></div>
+                                    </div>
+                                    <p class="text-xs text-red-600 mt-1">⚠️ Critical - Order immediately</p>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-1">
+                                        <div>
+                                            <span class="text-sm font-medium">Nylon Powder (SLS)</span>
+                                            <p class="text-xs text-gray-500">PA12, Glass-filled</p>
+                                        </div>
+                                        <span class="text-xs text-yellow-600 font-semibold">42% · 8.4kg left</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-gray-200 rounded-full">
+                                        <div class="progress-cyan h-2.5 rounded-full" style="width:42%"></div>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">✓ Good stock level</p>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button class="w-full py-2 rounded-xl text-sm font-medium transition" style="background: #49a8b320; color: #366c91;" onclick="showPage('materials'); return false;">
+                                    Manage materials
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-3xl p-4 sm:p-5 border shadow-lg dash-card">
+                            <div class="flex items-center justify-between mb-3">
+                                <h2 class="font-bold text-gray-800">Printer Status</h2>
+                                <span class="text-xs bg-green-100 text-green-600 px-2 py-1 rounded-full">3 active</span>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center p-2 hover:bg-gray-50 rounded-lg">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                        <span class="text-sm font-medium">Printer 1 (SLA)</span>
                                     </div>
                                     <div>
-                                        <p class="font-semibold text-gray-800 text-sm">Architectural Model</p>
-                                        <p class="text-xs text-gray-500">Client: Foster+ · FDM · 12h left</p>
+                                        <span class="badge-cyan px-3 py-1">Printing</span>
+                                        <p class="text-xs text-gray-500 text-right mt-1">75% · 6h left</p>
                                     </div>
                                 </div>
-                                <div class="text-right">
-                                    <span class="text-xs badge-cyan px-2 py-0.5">34%</span>
+                                <div class="flex justify-between items-center p-2 hover:bg-gray-50 rounded-lg">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                        <span class="text-sm font-medium">Printer 2 (SLS)</span>
+                                    </div>
+                                    <div>
+                                        <span class="badge-cyan px-3 py-1">Printing</span>
+                                        <p class="text-xs text-gray-500 text-right mt-1">92% · 2h left</p>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center p-2 hover:bg-gray-50 rounded-lg">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
+                                        <span class="text-sm font-medium">Printer 3 (FDM)</span>
+                                    </div>
+                                    <div>
+                                        <span class="badge-navy px-3 py-1">idle</span>
+                                        <p class="text-xs text-gray-500 text-right mt-1">Available now</p>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center p-2 hover:bg-gray-50 rounded-lg">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 bg-yellow-500 rounded-full"></span>
+                                        <span class="text-sm font-medium">Printer 4 (FDM)</span>
+                                    </div>
+                                    <div>
+                                        <span class="badge-warning px-3 py-1">queued</span>
+                                        <p class="text-xs text-gray-500 text-right mt-1">Next in 45min</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button class="w-full py-2 rounded-xl text-sm font-medium transition" style="background: #49a8b320; color: #366c91;">
+                                    Check all printers
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NEW SECTION 1: Upcoming Deadlines & Priority Jobs -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+                        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg dash-card">
+                            <div class="flex items-center justify-between mb-4">
+                                <h2 class="font-bold text-gray-800">Upcoming Deadlines</h2>
+                                <span class="text-xs badge-danger px-3 py-1">5 urgent</span>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-3 bg-red-50 rounded-xl border-l-4" style="border-left-color: #dc3545;">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: #dc354520;">
+                                            <i class="fas fa-exclamation-triangle text-[#dc3545]"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-gray-800 text-sm">Aerospace Bracket</p>
+                                            <p class="text-xs text-gray-500">SpaceX · Due in 2h</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-sm font-bold deadline-urgent">2h</span>
+                                        <p class="text-xs text-gray-500">$2,400</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3 bg-yellow-50 rounded-xl border-l-4" style="border-left-color: #ffc107;">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: #ffc10720;">
+                                            <i class="fas fa-clock text-[#ffc107]"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-gray-800 text-sm">Dental Implant Set</p>
+                                            <p class="text-xs text-gray-500">Stryker · Due in 6h</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-sm font-bold deadline-warning">6h</span>
+                                        <p class="text-xs text-gray-500">$3,800</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3 bg-green-50 rounded-xl border-l-4" style="border-left-color: #28a745;">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: #28a74520;">
+                                            <i class="fas fa-check-circle text-[#28a745]"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-gray-800 text-sm">Architectural Model</p>
+                                            <p class="text-xs text-gray-500">Foster+ · Due in 2d</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-sm font-bold deadline-normal">2d</span>
+                                        <p class="text-xs text-gray-500">$1,200</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 pt-2">
+                                <a href="#" onclick="showPage('printqueue'); return false;" class="text-sm font-medium" style="color: #49a8b3;">
+                                    View all deadlines <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- NEW SECTION 2: Printer Performance Metrics -->
+                        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg dash-card">
+                            <h2 class="font-bold text-gray-800 mb-4">Printer Performance</h2>
+                            
+                            <!-- SLA Printer Card -->
+                            <div class="mb-4 p-3 border rounded-xl" style="border-color: #49a8b320;">
+                                <div class="flex justify-between items-center mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                        <span class="font-semibold text-gray-800">Printer #1 (SLA)</span>
+                                    </div>
+                                    <span class="text-xs badge-success px-2">92% Uptime</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                                    <div>
+                                        <p class="font-bold text-gray-800">47h</p>
+                                        <p class="text-gray-500">This Week</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-800">124</p>
+                                        <p class="text-gray-500">Jobs Done</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-800">2.4kg</p>
+                                        <p class="text-gray-500">Material</p>
+                                    </div>
+                                </div>
+                                <div class="mt-2 w-full h-1.5 bg-gray-200 rounded-full">
+                                    <div class="bg-green-500 h-1.5 rounded-full" style="width:92%"></div>
+                                </div>
+                            </div>
+
+                            <!-- SLS Printer Card -->
+                            <div class="mb-4 p-3 border rounded-xl" style="border-color: #49a8b320;">
+                                <div class="flex justify-between items-center mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                        <span class="font-semibold text-gray-800">Printer #2 (SLS)</span>
+                                    </div>
+                                    <span class="text-xs badge-success px-2">95% Uptime</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                                    <div>
+                                        <p class="font-bold text-gray-800">52h</p>
+                                        <p class="text-gray-500">This Week</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-800">89</p>
+                                        <p class="text-gray-500">Jobs Done</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-800">8.1kg</p>
+                                        <p class="text-gray-500">Material</p>
+                                    </div>
+                                </div>
+                                <div class="mt-2 w-full h-1.5 bg-gray-200 rounded-full">
+                                    <div class="bg-green-500 h-1.5 rounded-full" style="width:95%"></div>
+                                </div>
+                            </div>
+
+                            <!-- FDM Printer Card -->
+                            <div class="p-3 border rounded-xl" style="border-color: #49a8b320;">
+                                <div class="flex justify-between items-center mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                                        <span class="font-semibold text-gray-800">Printer #3 (FDM)</span>
+                                    </div>
+                                    <span class="text-xs badge-warning px-2">78% Uptime</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                                    <div>
+                                        <p class="font-bold text-gray-800">38h</p>
+                                        <p class="text-gray-500">This Week</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-800">156</p>
+                                        <p class="text-gray-500">Jobs Done</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-800">3.2kg</p>
+                                        <p class="text-gray-500">Material</p>
+                                    </div>
+                                </div>
+                                <div class="mt-2 w-full h-1.5 bg-gray-200 rounded-full">
+                                    <div class="bg-yellow-500 h-1.5 rounded-full" style="width:78%"></div>
                                 </div>
                             </div>
                         </div>
-                        
-                        <button class="w-full mt-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition flex items-center justify-center gap-2" style="background: #00E5FF20; color: #00E5FF; border: 1px solid #00E5FF40;">
-                            <i class="fas fa-plus-circle text-black dark:text-white"></i> Add to queue
-                        </button>
                     </div>
-                    
-                    <!-- Recent clients card -->
-                    <div class="bg-white rounded-3xl p-4 sm:p-5 border shadow-lg dash-card">
-                        <h2 class="font-bold text-gray-800 flex items-center text-sm sm:text-base gap-2"> Recent clients</h2>
-                        <div class="space-y-3 mt-3">
-                            <div class="flex items-center gap-2">
-                                <img src="images\profile1.jpg" class="w-8 h-8 rounded-full border-2" style="border-color: #00E5FF;">
-                                <span class="text-sm font-medium text-gray-800">Sophia Chen</span>
-                                <span class="ml-auto text-xs text-gray-500">just now</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <img src="images\profile2.jpg" class="w-8 h-8 rounded-full border-2" style="border-color: #00E5FF;">
-                                <span class="text-sm font-medium text-gray-800">James Miller</span>
-                                <span class="ml-auto text-xs text-gray-500">2h ago</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <img src="images\profile3.jpg" class="w-8 h-8 rounded-full border-2" style="border-color: #00E5FF;">
-                                <span class="text-sm font-medium text-gray-800">Emma Garcia</span>
-                                <span class="ml-auto text-xs text-gray-500">yesterday</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <img src="images\profile2.jpg" class="w-8 h-8 rounded-full border-2" style="border-color: #00E5FF;">
-                                <span class="text-sm font-medium text-gray-800">David Kim</span>
-                                <span class="ml-auto text-xs text-gray-500">yesterday</span>
+
+                    <!-- NEW SECTION 3: Quick Actions & Recent Activity -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
+                        <!-- Quick Actions -->
+                        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg dash-card">
+                            <h2 class="font-bold text-gray-800 mb-3">Quick Actions</h2>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="p-3 rounded-xl text-center transition hover:scale-105" style="background: #49a8b320;" onclick="showPage('printqueue'); return false;">
+                                    <i class="fas fa-plus-circle text-2xl mb-1" style="color: #366c91;"></i>
+                                    <p class="text-xs font-medium text-gray-800">New Print</p>
+                                </button>
+                                <button class="p-3 rounded-xl text-center transition hover:scale-105" style="background: #49a8b320;" onclick="showPage('materials'); return false;">
+                                    <i class="fas fa-boxes text-2xl mb-1" style="color: #366c91;"></i>
+                                    <p class="text-xs font-medium text-gray-800">Order Material</p>
+                                </button>
+                                <button class="p-3 rounded-xl text-center transition hover:scale-105" style="background: #49a8b320;" onclick="showPage('clients'); return false;">
+                                    <i class="fas fa-user-plus text-2xl mb-1" style="color: #366c91;"></i>
+                                    <p class="text-xs font-medium text-gray-800">Add Client</p>
+                                </button>
+                                <button class="p-3 rounded-xl text-center transition hover:scale-105" style="background: #49a8b320;">
+                                    <i class="fas fa-file-invoice text-2xl mb-1" style="color: #366c91;"></i>
+                                    <p class="text-xs font-medium text-gray-800">Invoice</p>
+                                </button>
+                                <button class="p-3 rounded-xl text-center transition hover:scale-105" style="background: #49a8b320;">
+                                    <i class="fas fa-tools text-2xl mb-1" style="color: #366c91;"></i>
+                                    <p class="text-xs font-medium text-gray-800">Maintenance</p>
+                                </button>
+                                <button class="p-3 rounded-xl text-center transition hover:scale-105" style="background: #49a8b320;">
+                                    <i class="fas fa-file-pdf text-2xl mb-1" style="color: #366c91;"></i>
+                                    <p class="text-xs font-medium text-gray-800">Report</p>
+                                </button>
                             </div>
                         </div>
-                        <button class="w-full mt-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-white transition" style="background: #0A2472; border: 1px solid #00E5FF;">
-                            View all clients
-                        </button>
+
+                        <!-- Recent Notifications -->
+                        <div class="lg:col-span-2 bg-white rounded-3xl p-4 sm:p-5 shadow-lg dash-card">
+                            <h2 class="font-bold text-gray-800 mb-3">Recent Notifications</h2>
+                            <div class="space-y-2">
+                                <div class="flex items-start gap-3 p-2 hover:bg-gray-50 rounded-lg">
+                                    <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style="background: #dc354520;">
+                                        <i class="fas fa-exclamation text-[#dc3545] text-xs"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-800">Low material alert: Resin (7%)</p>
+                                        <p class="text-xs text-gray-500">5 minutes ago</p>
+                                    </div>
+                                    <span class="text-xs bg-red-100 text-red-600 px-2 py-1 rounded-full">urgent</span>
+                                </div>
+                                <div class="flex items-start gap-3 p-2 hover:bg-gray-50 rounded-lg">
+                                    <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style="background: #28a74520;">
+                                        <i class="fas fa-check text-[#28a745] text-xs"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-800">Job #2342 completed successfully</p>
+                                        <p class="text-xs text-gray-500">25 minutes ago · SLA Printer #1</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3 p-2 hover:bg-gray-50 rounded-lg">
+                                    <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style="background: #49a8b320;">
+                                        <i class="fas fa-print text-[#366c91] text-xs"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-800">Printer #4 is now available</p>
+                                        <p class="text-xs text-gray-500">1 hour ago · Ready for next job</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3 p-2 hover:bg-gray-50 rounded-lg">
+                                    <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style="background: #ffc10720;">
+                                        <i class="fas fa-clock text-[#ffc107] text-xs"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-800">Maintenance scheduled</p>
+                                        <p class="text-xs text-gray-500">Printer #3 calibration in 2h</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NEW SECTION 4: Weekly Overview & Goals -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+                        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg dash-card">
+                            <h2 class="font-bold text-gray-800 mb-4">Weekly Overview</h2>
+                            <div class="space-y-3">
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm">Jobs Completed</span>
+                                        <span class="text-sm font-bold">24/35</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-gray-200 rounded-full">
+                                        <div class="progress-cyan h-2.5 rounded-full" style="width:68%"></div>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">11 jobs remaining this week</p>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm">Revenue Target</span>
+                                        <span class="text-sm font-bold">$8,420/$12,000</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-gray-200 rounded-full">
+                                        <div class="progress-cyan h-2.5 rounded-full" style="width:70%"></div>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">$3,580 to go · 4 days left</p>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm">Material Efficiency</span>
+                                        <span class="text-sm font-bold">89%</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-gray-200 rounded-full">
+                                        <div class="progress-cyan h-2.5 rounded-full" style="width:89%"></div>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">↑ 5% vs last week</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg dash-card">
+                            <h2 class="font-bold text-gray-800 mb-4">Today's Goals</h2>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-lg">
+                                    <input type="checkbox" class="w-5 h-5 rounded" style="accent-color: #49a8b3;">
+                                    <span class="text-sm text-gray-800">Complete Medical Implant (92% done)</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-lg">
+                                    <input type="checkbox" class="w-5 h-5 rounded" style="accent-color: #49a8b3;">
+                                    <span class="text-sm text-gray-800">Order Resin (Critical - 7% left)</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-lg">
+                                    <input type="checkbox" class="w-5 h-5 rounded" style="accent-color: #49a8b3;">
+                                    <span class="text-sm text-gray-800">Calibrate Printer #3 (idle)</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-lg">
+                                    <input type="checkbox" class="w-5 h-5 rounded" style="accent-color: #49a8b3;">
+                                    <span class="text-sm text-gray-800">Send invoice to Tesla (3 pending)</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-lg">
+                                    <input type="checkbox" class="w-5 h-5 rounded" style="accent-color: #49a8b3;">
+                                    <span class="text-sm text-gray-800">Follow up with 2 new leads</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NEW SECTION 5: Top Clients & Revenue -->
+                    <div class="bg-gradient-to-r from-[#49a8b310] to-[#366c9120] rounded-3xl p-5 border dash-card" style="border-color: #49a8b340;">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="font-bold text-gray-800">Top Clients This Month</h2>
+                            <span class="text-sm font-medium" style="color: #49a8b3;">View all →</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="flex items-center gap-3 bg-white/50 p-3 rounded-xl">
+                                <img src="images\profile1.jpg" class="w-10 h-10 rounded-full" onerror="this.src='https://via.placeholder.com/40'">
+                                <div>
+                                    <p class="font-semibold text-gray-800">Tesla Motors</p>
+                                    <p class="text-sm text-[#366c91]">$3,240</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/50 p-3 rounded-xl">
+                                <img src="images\profile2.jpg" class="w-10 h-10 rounded-full" onerror="this.src='https://via.placeholder.com/40'">
+                                <div>
+                                    <p class="font-semibold text-gray-800">Stryker</p>
+                                    <p class="text-sm text-[#366c91]">$2,890</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/50 p-3 rounded-xl">
+                                <img src="images\profile3.jpg" class="w-10 h-10 rounded-full" onerror="this.src='https://via.placeholder.com/40'">
+                                <div>
+                                    <p class="font-semibold text-gray-800">Apple</p>
+                                    <p class="text-sm text-[#366c91]">$1,850</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                
-                <!-- Materials & printer status -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
-                    <!-- Materials inventory -->
-                    <div class="lg:col-span-2 bg-white rounded-3xl p-4 sm:p-5 border shadow-lg dash-card">
-                        <div class="flex justify-between items-center">
-                            <h2 class="font-bold text-gray-800 text-sm sm:text-base"> Material levels</h2>
-                            <span class="badge-cyan px-3 py-1 text-xs">low stock alert</span>
+
+                <!-- PRINT QUEUE PAGE (unchanged) -->
+                <div id="printqueuePage" class="page-content space-y-5 sm:space-y-7">
+                    <!-- Queue Stats -->
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                        <div class="bg-white rounded-2xl p-4 dash-card">
+                            <p class="text-2xl font-bold text-gray-800">6</p>
+                            <p class="text-xs text-gray-500">Printing Now</p>
                         </div>
-                        <div class="mt-4 space-y-4">
-                            <div class="flex items-center gap-3">
-                               
-                                <div class="flex-1">
-                                    <p class="text-sm font-medium text-gray-800">PLA Filament (1.75mm)</p>
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-full h-2 bg-gray-200 rounded-full">
-                                            <div class="progress-cyan h-2 rounded-full" style="width:18%"></div>
-                                        </div>
-                                        <span class="text-xs font-medium" style="color: #00E5FF;">18%</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                
-                                <div class="flex-1">
-                                    <p class="text-sm font-medium text-gray-800">Resin (SLA - Clear)</p>
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-full h-2 bg-gray-200 rounded-full">
-                                            <div class="progress-cyan h-2 rounded-full" style="width:7%"></div>
-                                        </div>
-                                        <span class="text-xs font-medium" style="color: #00E5FF;">7%</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3">
-                               
-                                <div class="flex-1">
-                                    <p class="text-sm font-medium text-gray-800">Nylon Powder (SLS)</p>
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-full h-2 bg-gray-200 rounded-full">
-                                            <div class="progress-cyan h-2 rounded-full" style="width:42%"></div>
-                                        </div>
-                                        <span class="text-xs font-medium" style="color: #00E5FF;">42%</span>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="bg-white rounded-2xl p-4 dash-card">
+                            <p class="text-2xl font-bold text-gray-800">12</p>
+                            <p class="text-xs text-gray-500">In Queue</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 dash-card">
+                            <p class="text-2xl font-bold text-gray-800">4</p>
+                            <p class="text-xs text-gray-500">Completed Today</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 dash-card">
+                            <p class="text-2xl font-bold text-gray-800">2</p>
+                            <p class="text-xs text-gray-500">Scheduled</p>
                         </div>
                     </div>
-                    
-                    <!-- printer status card -->
-                    <div class="bg-white rounded-3xl p-4 sm:p-5 border shadow-lg dash-card">
-                        <h2 class="font-bold text-gray-800 flex items-center gap-2 text-sm sm:text-base"> Printer status</h2>
-                        <div class="mt-3 space-y-3">
-                            <div class="flex justify-between items-center">
-                                <span class="text-sm font-medium text-gray-800">Printer 1 (SLA)</span>
-                                <span class="text-xs badge-cyan px-2 py-0.5">printing</span>
-                            </div>
-                            <div class="flex justify-between items-center">
-                                <span class="text-sm font-medium text-gray-800">Printer 2 (SLS)</span>
-                                <span class="text-xs badge-cyan px-2 py-0.5">printing</span>
-                            </div>
-                            <div class="flex justify-between items-center">
-                                <span class="text-sm font-medium text-gray-800">Printer 3 (FDM)</span>
-                                <span class="text-xs badge-navy px-2 py-0.5" style="background: #0A2472; color: white;">idle</span>
-                            </div>
-                            <div class="flex justify-between items-center">
-                                <span class="text-sm font-medium text-gray-800">Printer 4 (FDM)</span>
-                                <span class="text-xs badge-cyan px-2 py-0.5">queued</span>
-                            </div>
-                        </div>
-                        <button class="w-full mt-4 border py-2 rounded-xl text-xs font-medium transition hover:bg-cyan-light" style="border-color: #00E5FF40; color: #00E5FF;">
-                            <i class="fas fa-sync-alt mr-1"></i> Check all printers
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- quick tools / inspiration -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-                    <div class="bg-white rounded-3xl p-4 sm:p-5 border flex items-center dash-card shadow-lg">
-                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center border-2 p-2" style="border-color: #00E5FF40; background: #00E5FF10;">
-                            <i class="fas fa-file-export text-3xl text-black dark:text-white"></i>
-                        </div>
-                        <div class="ml-4 sm:ml-5">
-                            <h3 class="font-bold text-gray-800 text-sm sm:text-base">Export STL files</h3>
-                            <p class="text-xs sm:text-sm text-gray-500 mt-1">Batch processing ready</p>
-                            <button class="mt-2 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs shadow-md flex items-center gap-1 text-white" style="background: #0A2472; border: 1px solid #00E5FF;">
-                                <i class="fas fa-download"></i> export now
-                            </button>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-3xl p-4 sm:p-5 border flex items-center dash-card">
-                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center border-2 p-2" style="border-color: #00E5FF40; background: #00E5FF10;">
-                            <i class="fas fa-video text-3xl text-black dark:text-white"></i>
-                        </div>
-                        <div class="ml-4 sm:ml-5">
-                            <h3 class="font-bold text-gray-800 text-sm sm:text-base">Print monitoring</h3>
-                            <p class="text-xs text-gray-600">Live camera feed available</p>
-                            <span class="inline-block mt-1 text-xs px-2 py-1 rounded-full badge-cyan">2 active</span>
+
+                    <!-- Detailed Queue Table -->
+                    <div class="bg-white rounded-3xl p-5 shadow-lg dash-card">
+                        <h3 class="font-bold text-gray-800 mb-4">Current Queue</h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full">
+                                <thead>
+                                    <tr class="border-b" style="border-color: #49a8b320;">
+                                        <th class="text-left py-3">Job Name</th>
+                                        <th class="text-left py-3">Client</th>
+                                        <th class="text-left py-3">Printer</th>
+                                        <th class="text-left py-3">Progress</th>
+                                        <th class="text-left py-3">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b" style="border-color: #49a8b310;">
+                                        <td class="py-3">Engine Bracket</td>
+                                        <td>Tesla</td>
+                                        <td>SLA #1</td>
+                                        <td>
+                                            <div class="w-24 h-2 bg-gray-200 rounded-full">
+                                                <div class="progress-cyan h-2 rounded-full" style="width:75%"></div>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge-cyan">Printing</span></td>
+                                    </tr>
+                                    <tr class="border-b" style="border-color: #49a8b310;">
+                                        <td class="py-3">Medical Guide</td>
+                                        <td>Stryker</td>
+                                        <td>SLS #2</td>
+                                        <td>
+                                            <div class="w-24 h-2 bg-gray-200 rounded-full">
+                                                <div class="progress-cyan h-2 rounded-full" style="width:45%"></div>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge-cyan">Printing</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">Prototype Case</td>
+                                        <td>Apple</td>
+                                        <td>FDM #3</td>
+                                        <td>
+                                            <div class="w-24 h-2 bg-gray-200 rounded-full">
+                                                <div class="progress-cyan h-2 rounded-full" style="width:0%"></div>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge-navy">Queued</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
-                
-                <!-- achievement banner -->
-                <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-4 sm:p-5 border dash-card flex flex-wrap items-center justify-between" style="border-color: #00E5FF40; background: linear-gradient(135deg, #00E5FF10, #0A247210);">
-                    <div class="flex items-center gap-3 sm:gap-4">
-                        
-                        <div>
-                            <p class="font-semibold text-gray-800 text-sm sm:text-base">1000th print milestone</p>
-                            <p class="text-xs sm:text-sm text-gray-600">You've printed over 1000 parts! </p>
+
+                <!-- CLIENTS PAGE (unchanged) -->
+                <div id="clientsPage" class="page-content space-y-5 sm:space-y-7">
+                    <!-- Client Stats -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white rounded-3xl p-5 dash-card">
+                            <p class="text-3xl font-bold text-gray-800">23</p>
+                            <p class="text-sm text-gray-500">Active Clients</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-5 dash-card">
+                            <p class="text-3xl font-bold text-gray-800">12</p>
+                            <p class="text-sm text-gray-500">New This Month</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-5 dash-card">
+                            <p class="text-3xl font-bold text-gray-800">156</p>
+                            <p class="text-sm text-gray-500">Total Projects</p>
                         </div>
                     </div>
-                    <div class="flex gap-2 mt-2 sm:mt-0">
-                        <span class="text-white px-3 sm:px-4 py-1.5 sm:py-2 text-xs rounded-full" style="background: #0A2472; border: 1px solid #00E5FF;">view achievement</span>
+
+                    <!-- Client List -->
+                    <div class="bg-white rounded-3xl p-5 shadow-lg dash-card">
+                        <h3 class="font-bold text-gray-800 mb-4">Client Directory</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl">
+                                <div class="flex items-center gap-3">
+                                    <img src="images\profile1.jpg" class="w-10 h-10 rounded-full" onerror="this.src='https://via.placeholder.com/40'">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Tesla Motors</p>
+                                        <p class="text-xs text-gray-500">12 active projects</p>
+                                    </div>
+                                </div>
+                                <span class="badge-cyan px-3">Enterprise</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl">
+                                <div class="flex items-center gap-3">
+                                    <img src="images\profile2.jpg" class="w-10 h-10 rounded-full" onerror="this.src='https://via.placeholder.com/40'">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Stryker Medical</p>
+                                        <p class="text-xs text-gray-500">8 active projects</p>
+                                    </div>
+                                </div>
+                                <span class="badge-cyan px-3">Medical</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl">
+                                <div class="flex items-center gap-3">
+                                    <img src="images\profile3.jpg" class="w-10 h-10 rounded-full" onerror="this.src='https://via.placeholder.com/40'">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Foster+ Partners</p>
+                                        <p class="text-xs text-gray-500">5 active projects</p>
+                                    </div>
+                                </div>
+                                <span class="badge-cyan px-3">Architecture</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MATERIALS PAGE (unchanged) -->
+                <div id="materialsPage" class="page-content space-y-5 sm:space-y-7">
+                    <!-- Material Categories -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white rounded-3xl p-5 dash-card">
+                            <i class="fas fa-coil text-3xl text-[#366c91] mb-2"></i>
+                            <p class="text-2xl font-bold text-gray-800">45kg</p>
+                            <p class="text-sm text-gray-500">PLA Filament</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-5 dash-card">
+                            <i class="fas fa-flask text-3xl text-[#366c91] mb-2"></i>
+                            <p class="text-2xl font-bold text-gray-800">28L</p>
+                            <p class="text-sm text-gray-500">Resin</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-5 dash-card">
+                            <i class="fas fa-cube text-3xl text-[#366c91] mb-2"></i>
+                            <p class="text-2xl font-bold text-gray-800">120kg</p>
+                            <p class="text-sm text-gray-500">Nylon Powder</p>
+                        </div>
+                    </div>
+
+                    <!-- Material Details -->
+                    <div class="bg-white rounded-3xl p-5 shadow-lg dash-card">
+                        <h3 class="font-bold text-gray-800 mb-4">Material Inventory</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span>PLA - Black</span>
+                                    <span class="text-red-600 text-sm">18%</span>
+                                </div>
+                                <div class="w-full h-2 bg-gray-200 rounded-full">
+                                    <div class="progress-cyan h-2 rounded-full" style="width:18%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span>Resin - Clear</span>
+                                    <span class="text-red-600 text-sm">7%</span>
+                                </div>
+                                <div class="w-full h-2 bg-gray-200 rounded-full">
+                                    <div class="progress-cyan h-2 rounded-full" style="width:7%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span>Nylon PA12</span>
+                                    <span class="text-yellow-600 text-sm">42%</span>
+                                </div>
+                                <div class="w-full h-2 bg-gray-200 rounded-full">
+                                    <div class="progress-cyan h-2 rounded-full" style="width:42%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ANALYTICS PAGE (unchanged) -->
+                <div id="analyticsPage" class="page-content space-y-5 sm:space-y-7">
+                    <!-- Analytics Stats -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white rounded-3xl p-5 dash-card">
+                            <p class="text-2xl font-bold text-gray-800">156</p>
+                            <p class="text-xs text-gray-500">Total Jobs</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-5 dash-card">
+                            <p class="text-2xl font-bold text-gray-800">1,284</p>
+                            <p class="text-xs text-gray-500">Print Hours</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-5 dash-card">
+                            <p class="text-2xl font-bold text-gray-800">89%</p>
+                            <p class="text-xs text-gray-500">Success Rate</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-5 dash-card">
+                            <p class="text-2xl font-bold text-gray-800">$42.5k</p>
+                            <p class="text-xs text-gray-500">Revenue</p>
+                        </div>
+                    </div>
+
+                    <!-- Performance Metrics -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        <div class="bg-white rounded-3xl p-5 dash-card">
+                            <h3 class="font-bold text-gray-800 mb-3">Printer Utilization</h3>
+                            <div class="space-y-3">
+                                <div>
+                                    <div class="flex justify-between">
+                                        <span>SLA Printer</span>
+                                        <span>78%</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-gray-200 rounded-full">
+                                        <div class="progress-cyan h-2 rounded-full" style="width:78%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between">
+                                        <span>SLS Printer</span>
+                                        <span>92%</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-gray-200 rounded-full">
+                                        <div class="progress-cyan h-2 rounded-full" style="width:92%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between">
+                                        <span>FDM Printer</span>
+                                        <span>45%</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-gray-200 rounded-full">
+                                        <div class="progress-cyan h-2 rounded-full" style="width:45%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-5 dash-card">
+                            <h3 class="font-bold text-gray-800 mb-3">Material Usage</h3>
+                            <div class="space-y-3">
+                                <div>
+                                    <div class="flex justify-between">
+                                        <span>PLA</span>
+                                        <span>42kg</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-gray-200 rounded-full">
+                                        <div class="progress-cyan h-2 rounded-full" style="width:60%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between">
+                                        <span>Resin</span>
+                                        <span>28L</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-gray-200 rounded-full">
+                                        <div class="progress-cyan h-2 rounded-full" style="width:40%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between">
+                                        <span>Nylon</span>
+                                        <span>120kg</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-gray-200 rounded-full">
+                                        <div class="progress-cyan h-2 rounded-full" style="width:85%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SETTINGS PAGE (unchanged) -->
+                <div id="settingsPage" class="page-content space-y-5 sm:space-y-7">
+                    <div class="bg-white rounded-3xl p-5 shadow-lg dash-card">
+                        <h3 class="font-bold text-gray-800 mb-4">Profile Settings</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="text-sm text-gray-600">Full Name</label>
+                                <input type="text" value="Alex Rivera" class="w-full p-3 rounded-xl border mt-1" style="border-color: #49a8b340;">
+                            </div>
+                            <div>
+                                <label class="text-sm text-gray-600">Email</label>
+                                <input type="email" value="alex.r@printprint.com" class="w-full p-3 rounded-xl border mt-1" style="border-color: #49a8b340;">
+                            </div>
+                            <div>
+                                <label class="text-sm text-gray-600">Notifications</label>
+                                <div class="flex items-center gap-4 mt-2">
+                                    <label class="flex items-center gap-2">
+                                        <input type="checkbox" checked> Email
+                                    </label>
+                                    <label class="flex items-center gap-2">
+                                        <input type="checkbox"> Push
+                                    </label>
+                                </div>
+                            </div>
+                            <button class="px-6 py-2 rounded-xl text-white" style="background: #49a8b3;">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HISTORY PAGE - Unique Timeline (unchanged) -->
+                <div id="historyPage" class="page-content space-y-5 sm:space-y-7">
+                    <!-- History Stats -->
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                        <div class="bg-white rounded-3xl p-5 dash-card text-center">
+                            <p class="text-3xl font-bold text-gray-800">156</p>
+                            <p class="text-sm text-gray-500">Total Jobs</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-5 dash-card text-center">
+                            <p class="text-3xl font-bold text-gray-800">1,284</p>
+                            <p class="text-sm text-gray-500">Print Hours</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-5 dash-card text-center">
+                            <p class="text-3xl font-bold text-gray-800">42</p>
+                            <p class="text-sm text-gray-500">Materials Used</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-5 dash-card text-center">
+                            <p class="text-3xl font-bold text-gray-800">23</p>
+                            <p class="text-sm text-gray-500">Clients Served</p>
+                        </div>
+                    </div>
+
+                    <!-- Activity Timeline -->
+                    <div class="bg-white rounded-3xl p-5 shadow-lg dash-card">
+                        <h3 class="font-bold text-gray-800 mb-4">Activity Timeline</h3>
+                        <div class="relative">
+                            <div class="timeline-item">
+                                <div class="ml-4">
+                                    <p class="font-semibold text-gray-800">Job #2342 Completed</p>
+                                    <p class="text-sm text-gray-500">Medical Implant prototype finished</p>
+                                    <span class="text-xs text-[#49a8b3]">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="ml-4">
+                                    <p class="font-semibold text-gray-800">Material Restocked</p>
+                                    <p class="text-sm text-gray-500">PLA Filament - 50kg added</p>
+                                    <span class="text-xs text-[#49a8b3]">5 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="ml-4">
+                                    <p class="font-semibold text-gray-800">New Client Added</p>
+                                    <p class="text-sm text-gray-500">TechCorp joined as new client</p>
+                                    <span class="text-xs text-[#49a8b3]">1 day ago</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="ml-4">
+                                    <p class="font-semibold text-gray-800">Printer Maintenance</p>
+                                    <p class="text-sm text-gray-500">Printer #04 calibration completed</p>
+                                    <span class="text-xs text-[#49a8b3]">2 days ago</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="ml-4">
+                                    <p class="font-semibold text-gray-800">Job #2339 Failed</p>
+                                    <p class="text-sm text-gray-500">Layer adhesion issue - restarting</p>
+                                    <span class="text-xs text-[#49a8b3]">3 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Job History Table -->
+                    <div class="bg-white rounded-3xl p-5 shadow-lg dash-card">
+                        <h3 class="font-bold text-gray-800 mb-4">Recent Job History</h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full">
+                                <thead>
+                                    <tr class="border-b" style="border-color: #49a8b320;">
+                                        <th class="text-left py-3">Date</th>
+                                        <th class="text-left py-3">Job</th>
+                                        <th class="text-left py-3">Client</th>
+                                        <th class="text-left py-3">Duration</th>
+                                        <th class="text-left py-3">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b" style="border-color: #49a8b310;">
+                                        <td class="py-3">2024-03-15</td>
+                                        <td>Engine Bracket</td>
+                                        <td>Tesla</td>
+                                        <td>4h 23m</td>
+                                        <td><span class="badge-success">Completed</span></td>
+                                    </tr>
+                                    <tr class="border-b" style="border-color: #49a8b310;">
+                                        <td class="py-3">2024-03-14</td>
+                                        <td>Medical Guide</td>
+                                        <td>Stryker</td>
+                                        <td>6h 12m</td>
+                                        <td><span class="badge-success">Completed</span></td>
+                                    </tr>
+                                    <tr class="border-b" style="border-color: #49a8b310;">
+                                        <td class="py-3">2024-03-13</td>
+                                        <td>Prototype Case</td>
+                                        <td>Apple</td>
+                                        <td>12h 45m</td>
+                                        <td><span class="badge-danger">Failed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">2024-03-12</td>
+                                        <td>Arch Model</td>
+                                        <td>Foster+</td>
+                                        <td>8h 30m</td>
+                                        <td><span class="badge-success">Completed</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Achievement Banner -->
+                    <div class="bg-gradient-to-r from-[#49a8b310] to-[#366c9120] rounded-3xl p-5 border dash-card" style="border-color: #49a8b340;">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="font-semibold text-gray-800">🏆 1000th Print Milestone Reached!</p>
+                                <p class="text-sm text-gray-600">You've successfully printed over 1000 parts</p>
+                            </div>
+                            <span class="px-4 py-2 rounded-full text-white text-sm" style="background: #366c91;">View Achievement</span>
+                        </div>
                     </div>
                 </div>
             </div>
-            
-          
         </main>
     </div>
 
     <script>
         (function() {
             'use strict';
+
+            // Page navigation function
+            window.showPage = function(pageId) {
+                // Hide all pages
+                document.querySelectorAll('.page-content').forEach(page => {
+                    page.classList.remove('active-page');
+                });
+                
+                // Show selected page
+                const selectedPage = document.getElementById(pageId + 'Page');
+                if (selectedPage) {
+                    selectedPage.classList.add('active-page');
+                }
+                
+                // Update page title
+                const pageTitles = {
+                    'dashboard': 'Dashboard',
+                    'printqueue': 'Print Queue',
+                    'clients': 'Clients',
+                    'materials': 'Materials',
+                    'analytics': 'Analytics',
+                    'settings': 'Settings',
+                    'history': 'History'
+                };
+                
+                const titleElement = document.getElementById('pageTitle');
+                if (titleElement) {
+                    titleElement.textContent = 'User ' + (pageTitles[pageId] || 'Dashboard');
+                }
+                
+                // Update active state in sidebar
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active-nav');
+                    link.style.background = '';
+                    link.style.color = '';
+                    link.style.borderLeftColor = '';
+                    
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active-nav');
+                        link.style.background = '#49a8b320';
+                        link.style.color = '#49a8b3';
+                        link.style.borderLeftColor = '#49a8b3';
+                    }
+                });
+                
+                // Close mobile sidebar if open
+                if (window.innerWidth < 1024) {
+                    closeSidebar();
+                }
+            };
 
             // Get elements
             const body = document.body;
@@ -510,7 +1425,7 @@
             const closeSidebarBtn = document.getElementById('closeSidebarBtn');
             const overlay = document.getElementById('overlay');
             
-            // ----- DARK MODE TOGGLE (FIXED) -----
+            // Dark mode toggle
             const darkToggleBtns = document.querySelectorAll('#desktopDarkToggleBtn, #mobileDarkToggleBtn');
             
             function setDarkMode(isDark) {
@@ -520,7 +1435,6 @@
                     body.classList.remove('dark-mode');
                 }
                 
-                // Update button appearance
                 darkToggleBtns.forEach(btn => {
                     if (isDark) {
                         btn.classList.add('dark-active');
@@ -528,24 +1442,17 @@
                         btn.innerHTML = '<i class="fas fa-sun text-lg"></i>';
                     } else {
                         btn.classList.remove('dark-active');
-                        btn.style.background = '#00E5FF20';
+                        btn.style.background = '#49a8b320';
                         btn.innerHTML = '<i class="fas fa-moon text-lg"></i>';
                     }
                 });
                 
-                // Save preference
-                localStorage.setItem('printTheme', isDark ? 'dark' : 'light');
+                localStorage.setItem('PrintTheme', isDark ? 'dark' : 'light');
             }
             
-            // Check saved theme
-            const savedTheme = localStorage.getItem('printTheme');
-            if (savedTheme === 'dark') {
-                setDarkMode(true);
-            } else {
-                setDarkMode(false);
-            }
+            const savedTheme = localStorage.getItem('PrintTheme');
+            setDarkMode(savedTheme === 'dark');
             
-            // Add click handlers
             darkToggleBtns.forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.preventDefault();
@@ -554,7 +1461,7 @@
                 });
             });
             
-            // ----- RTL TOGGLE -----
+            // RTL toggle
             const rtlToggleBtns = document.querySelectorAll('#desktopRtlToggleBtn, #mobileRtlToggleBtn');
             
             function setRTL(isRTL) {
@@ -567,25 +1474,19 @@
                 rtlToggleBtns.forEach(btn => {
                     if (isRTL) {
                         btn.classList.add('rtl-active');
-                        btn.style.background = '#00E5FF';
-                        btn.style.color = '#0A2472';
+                        btn.style.background = '#49a8b3';
+                        btn.style.color = '#366c91';
                     } else {
                         btn.classList.remove('rtl-active');
-                        btn.style.background = '#00E5FF20';
-                        btn.style.color = '#00E5FF';
+                        btn.style.background = '#49a8b320';
+                        btn.style.color = '#49a8b3';
                     }
                 });
                 
-                localStorage.setItem('printRTL', isRTL ? 'rtl' : 'ltr');
-                
-                // Reset sidebar position
-                if (window.innerWidth < 1024) {
-                    sidebar.classList.add('-translate-x-full');
-                    sidebar.classList.remove('translate-x-0', 'translate-x-full');
-                }
+                localStorage.setItem('PrintRTL', isRTL ? 'rtl' : 'ltr');
             }
             
-            const savedRTL = localStorage.getItem('printRTL');
+            const savedRTL = localStorage.getItem('PrintRTL');
             setRTL(savedRTL === 'rtl');
             
             rtlToggleBtns.forEach(btn => {
@@ -596,7 +1497,7 @@
                 });
             });
             
-            // ----- SIDEBAR -----
+            // Sidebar functions
             function setDefaultSidebarState() {
                 if (window.innerWidth < 1024) {
                     sidebar.classList.add('-translate-x-full');
@@ -642,8 +1543,11 @@
                 }
             });
 
+            // Set initial active page
+            showPage('dashboard');
         })();
     </script>
+
     <style>
         /* additional RTL spacing */
         body.rtl-mode .ml-3 { margin-right: 0.75rem; margin-left: 0; }
@@ -651,9 +1555,35 @@
         body.rtl-mode .space-x-2 > :not([hidden]) ~ :not([hidden]) { --tw-space-x-reverse: 1; }
         
         /* ensure text in navy sidebar is visible */
-        #sidebar .text-blue-200 { color: #b0d4ff; }
-        #sidebar .hover\:text-\[\#00E5FF\]:hover { color: #00E5FF !important; }
-        #sidebar .badge-cyan { background: #00E5FF20; color: #00E5FF; }
+        #sidebar .text-blue-200 { color: #e0f0ff; }
+        #sidebar .hover\:text-\[\#49a8b3\]:hover { color: #49a8b3 !important; }
+        #sidebar .badge-cyan { background: #49a8b320; color: #49a8b3; }
+        
+        /* fix icon colors in sidebar */
+        #sidebar i {
+            color: white;
+        }
+        
+        /* fix icon colors in cards */
+        .dash-card i {
+            color: #366c91;
+        }
+        
+        /* button text fix */
+        button[style*="background: #49a8b3"] {
+            color: white !important;
+        }
+        
+        /* active nav link */
+        .nav-link.active-nav {
+            background: #49a8b320 !important;
+            border-left-color: #49a8b3 !important;
+        }
+
+        /* hover scale effect */
+        .hover\:scale-105:hover {
+            transform: scale(1.05);
+        }
     </style>
 </body>
 </html>

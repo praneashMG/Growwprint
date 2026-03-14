@@ -6,14 +6,14 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!navbar) return;
 
 navbar.innerHTML = `
-<nav class="fixed top-0 left-0 w-full z-50 transition-all duration-300" style="background-color: #001f3f; border-bottom: 3px solid #00e5ff;">
+<nav class="fixed top-0 left-0 w-full z-50 transition-all duration-300" style="background-color: #214f6e; border-bottom: 3px solid #49a8b3;">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16 md:h-20">
 
       <!-- Logo with 3D Printing Theme -->
       <a href="index.html" class="flex items-center space-x-2 rtl:space-x-reverse group">
         <span class="text-xl font-bold tracking-tight">
-          <span class="text-white">Groww</span><span style="color: #00e5ff; font-weight: 700;">Print</span>
+          <span class="text-white">Print</span><span style="color: #49a8b3; font-weight: 700;">IQ</span>
         </span>
       </a>
 
@@ -24,44 +24,44 @@ navbar.innerHTML = `
         <div class="relative">
           <button id="homeBtn" class="flex items-center space-x-1 px-4 py-2 rounded-lg transition-all duration-300 hover:bg-cyan-light text-gray-100 group" style="color: #e2e8f0;">
             <span>Home</span>
-            <i class="fas fa-chevron-down text-xs transition-transform duration-300 group-hover:rotate-180" style="color: #00e5ff;"></i>
+            <i class="fas fa-chevron-down text-xs transition-transform duration-300 group-hover:rotate-180" style="color: #49a8b3;"></i>
           </button>
-          <div id="homeMenu" class="hidden absolute mt-2 w-48 bg-white dark:bg-[#0e1e2f] rounded-xl shadow-lg py-2 z-50 transform transition-all duration-200 origin-top" style="border: 1px solid #00e5ff30;">
-            <a href="index.html" class="home-link block px-4 py-3 transition-all duration-200 hover:pl-6" style="color: #1e293b; dark:color: #e2e8f0; hover:background: #00e5ff10; hover:color: #00e5ff;">Home 1</a>
-            <a href="home2.html" class="home-link block px-4 py-3 transition-all duration-200 hover:pl-6" style="color: #1e293b; dark:color: #e2e8f0; hover:background: #00e5ff10; hover:color: #00e5ff;">Home 2</a>
+          <div id="homeMenu" class="hidden absolute mt-2 w-48 bg-white dark:bg-[#0e1e2f] rounded-xl shadow-lg py-2 z-50 transform transition-all duration-200 origin-top" style="border: 1px solid #49a8b330;">
+            <a href="index.html" class="home-link block px-4 py-3 transition-all duration-200 hover:pl-6" style="color: #1e293b; dark:color: #e2e8f0; hover:background: #49a8b310; hover:color: #49a8b3;">Home 1</a>
+            <a href="home2.html" class="home-link block px-4 py-3 transition-all duration-200 hover:pl-6" style="color: #1e293b; dark:color: #e2e8f0; hover:background: #49a8b310; hover:color: #49a8b3;">Home 2</a>
           </div>
         </div>
 
         <a href="about.html" class="nav-link px-4 py-2 transition-all duration-300 hover:text-cyan text-gray-100 relative group" style="color: #e2e8f0;">
           About
-          <span class="absolute bottom-0 left-1/2 w-0 h-0.5 group-hover:w-full group-hover:left-0 transition-all duration-300" style="background-color: #00e5ff;"></span>
+          <span class="absolute bottom-0 left-1/2 w-0 h-0.5 group-hover:w-full group-hover:left-0 transition-all duration-300" style="background-color: #49a8b3;"></span>
         </a>
         <a href="services.html" class="nav-link px-4 py-2 transition-all duration-300 hover:text-cyan text-gray-100 relative group" style="color: #e2e8f0;">
           Services
-          <span class="absolute bottom-0 left-1/2 w-0 h-0.5 group-hover:w-full group-hover:left-0 transition-all duration-300" style="background-color: #00e5ff;"></span>
+          <span class="absolute bottom-0 left-1/2 w-0 h-0.5 group-hover:w-full group-hover:left-0 transition-all duration-300" style="background-color: #49a8b3;"></span>
         </a>
         <a href="industries.html" class="nav-link px-4 py-2 transition-all duration-300 hover:text-cyan text-gray-100 relative group" style="color: #e2e8f0;">
           Industries
-          <span class="absolute bottom-0 left-1/2 w-0 h-0.5 group-hover:w-full group-hover:left-0 transition-all duration-300" style="background-color: #00e5ff;"></span>
+          <span class="absolute bottom-0 left-1/2 w-0 h-0.5 group-hover:w-full group-hover:left-0 transition-all duration-300" style="background-color: #49a8b3;"></span>
         </a>
          <a href="pricing.html" class="nav-link px-4 py-2 transition-all duration-300 hover:text-cyan text-gray-100 relative group" style="color: #e2e8f0;">
           Pricing
-          <span class="absolute bottom-0 left-1/2 w-0 h-0.5 group-hover:w-full group-hover:left-0 transition-all duration-300" style="background-color: #00e5ff;"></span>
+          <span class="absolute bottom-0 left-1/2 w-0 h-0.5 group-hover:w-full group-hover:left-0 transition-all duration-300" style="background-color: #49a8b3;"></span>
         </a>
         <a href="contact.html" class="nav-link px-4 py-2 transition-all duration-300 hover:text-cyan text-gray-100 relative group" style="color: #e2e8f0;">
           Contact
-          <span class="absolute bottom-0 left-1/2 w-0 h-0.5 group-hover:w-full group-hover:left-0 transition-all duration-300" style="background-color: #00e5ff;"></span>
+          <span class="absolute bottom-0 left-1/2 w-0 h-0.5 group-hover:w-full group-hover:left-0 transition-all duration-300" style="background-color: #49a8b3;"></span>
         </a>
 
         <!-- Dashboard Dropdown -->
         <div class="relative">
           <button id="dashBtn" class="flex items-center space-x-1 px-4 py-2 rounded-lg transition-all duration-300 hover:bg-cyan-light text-gray-100 group" style="color: #e2e8f0;">
             <span>Dashboard</span>
-            <i class="fas fa-chevron-down text-xs transition-transform duration-300 group-hover:rotate-180" style="color: #00e5ff;"></i>
+            <i class="fas fa-chevron-down text-xs transition-transform duration-300 group-hover:rotate-180" style="color: #49a8b3;"></i>
           </button>
-          <div id="dashMenu" class="hidden absolute mt-2 w-48 bg-white dark:bg-[#0e1e2f] rounded-xl shadow-lg py-2 z-50 transform transition-all duration-200 origin-top" style="border: 1px solid #00e5ff30;">
-            <a href="user.html" class="block px-4 py-3 transition-all duration-200 hover:pl-6" style="color: #1e293b; dark:color: #e2e8f0; hover:background: #00e5ff10; hover:color: #00e5ff;">User Dashboard</a>
-            <a href="admin.html" class="block px-4 py-3 transition-all duration-200 hover:pl-6" style="color: #1e293b; dark:color: #e2e8f0; hover:background: #00e5ff10; hover:color: #00e5ff;">Admin Dashboard</a>
+          <div id="dashMenu" class="hidden absolute mt-2 w-48 bg-white dark:bg-[#0e1e2f] rounded-xl shadow-lg py-2 z-50 transform transition-all duration-200 origin-top" style="border: 1px solid #49a8b330;">
+            <a href="user.html" class="block px-4 py-3 transition-all duration-200 hover:pl-6" style="color: #1e293b; dark:color: #e2e8f0; hover:background: #49a8b310; hover:color: #49a8b3;">User Dashboard</a>
+            <a href="admin.html" class="block px-4 py-3 transition-all duration-200 hover:pl-6" style="color: #1e293b; dark:color: #e2e8f0; hover:background: #49a8b310; hover:color: #49a8b3;">Admin Dashboard</a>
           </div>
         </div>
 
@@ -71,12 +71,12 @@ navbar.innerHTML = `
       <div class="hidden xl:flex items-center space-x-3 rtl:space-x-reverse">
         
         <!-- RTL Toggle -->
-        <button id="rtlToggle" class="px-3 py-1.5 text-sm font-medium rounded-lg border-2 transition-all duration-300 hover:scale-105" style="border-color: #00e5ff; color: #00e5ff; hover:background: #00e5ff10;">
+        <button id="rtlToggle" class="px-3 py-1.5 text-sm font-medium rounded-lg border-2 transition-all duration-300 hover:scale-105" style="border-color: #49a8b3; color: #49a8b3; hover:background: #49a8b310;">
           RTL
         </button>
 
         <!-- Dark Mode Toggle -->
-        <button id="darkToggle" class="w-10 h-10 rounded-full hover:bg-cyan-light flex items-center justify-center transition-all duration-300" style="color: #00e5ff;">
+        <button id="darkToggle" class="w-10 h-10 rounded-full hover:bg-cyan-light flex items-center justify-center transition-all duration-300" style="color: #49a8b3;">
           <i id="darkIcon" class="fas fa-moon text-lg"></i>
         </button>
 
@@ -90,8 +90,8 @@ navbar.innerHTML = `
 
        <a href="signup.html"
    class="px-5 py-2.5 font-medium rounded-lg border-2
-          text-[#00e5ff] border-[#00e5ff]
-          hover:bg-[#00e5ff] hover:text-[#0F172A]
+          text-[#49a8b3] border-[#49a8b3]
+          hover:bg-[#49a8b3] hover:text-[#0F172A]
           transition-all duration-300 hover:scale-105 hover:shadow-lg">
   Signup
 </a>
@@ -103,14 +103,14 @@ navbar.innerHTML = `
       <div class="flex xl:hidden items-center space-x-2">
         
         <!-- Mobile Button with Hamburger/Close Icons -->
-        <button id="mobileBtn" class="w-10 h-10 rounded-full hover:bg-cyan-light flex items-center justify-center transition-all duration-300" style="color: #00e5ff;">
+        <button id="mobileBtn" class="w-10 h-10 rounded-full hover:bg-cyan-light flex items-center justify-center transition-all duration-300" style="color: #49a8b3;">
           <i id="mobileIcon" class="fas fa-bars text-xl"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Menu - NO SCROLLING, all buttons in rows -->
-    <div id="mobileMenu" class="xl:hidden hidden py-4 border-t transition-all duration-300" style="border-color: #00e5ff30;">
+    <div id="mobileMenu" class="xl:hidden hidden py-4 border-t transition-all duration-300" style="border-color: #49a8b330;">
       
       <!-- Navigation Links -->
       <div class="space-y-1">
@@ -121,14 +121,14 @@ navbar.innerHTML = `
             <span class="flex items-center gap-3">
               Home
             </span>
-            <i id="mobileHomeIcon" class="fas fa-chevron-down text-xs transition-all duration-300 group-hover:rotate-180" style="color: #00e5ff;"></i>
+            <i id="mobileHomeIcon" class="fas fa-chevron-down text-xs transition-all duration-300 group-hover:rotate-180" style="color: #49a8b3;"></i>
           </button>
           <div id="mobileHomeMenu" class="hidden mt-1 ml-8 w-full text-white rounded-xl py-1 space-y-1">
-            <a href="index.html" class="home-link block px-4 py-2 transition-all duration-200 rounded-lg hover:pl-6" style="color: #e2e8f0; hover:background: #00e5ff10; hover:color: #00e5ff;">
-              <i class="fas fa-angle-right w-4 inline-block mr-2 " style="color: #00e5ff;"></i>Home 1
+            <a href="index.html" class="home-link block px-4 py-2 transition-all duration-200 rounded-lg hover:pl-6" style="color: #e2e8f0; hover:background: #49a8b310; hover:color: #49a8b3;">
+              <i class="fas fa-angle-right w-4 inline-block mr-2 " style="color: #49a8b3;"></i>Home 1
             </a>
-            <a href="home2.html" class="home-link block px-4 py-2 transition-all duration-200 rounded-lg hover:pl-6" style="color: #e2e8f0; hover:background: #00e5ff10; hover:color: #00e5ff;">
-              <i class="fas fa-angle-right w-4 inline-block mr-2 " style="color: #00e5ff;"></i>Home 2
+            <a href="home2.html" class="home-link block px-4 py-2 transition-all duration-200 rounded-lg hover:pl-6" style="color: #e2e8f0; hover:background: #49a8b310; hover:color: #49a8b3;">
+              <i class="fas fa-angle-right w-4 inline-block mr-2 " style="color: #49a8b3;"></i>Home 2
             </a>
           </div>
         </div>
@@ -159,21 +159,21 @@ navbar.innerHTML = `
             <span class="flex items-center gap-3">
               Dashboard
             </span>
-            <i id="mobileDashIcon" class="fas fa-chevron-down text-xs transition-all duration-300 group-hover:rotate-180" style="color: #00e5ff;"></i>
+            <i id="mobileDashIcon" class="fas fa-chevron-down text-xs transition-all duration-300 group-hover:rotate-180" style="color: #49a8b3;"></i>
           </button>
           <div id="mobileDashMenu" class="hidden mt-1 ml-8 w-full text-white rounded-xl py-1 space-y-1">
-            <a href="user.html" class="block px-4 py-2 transition-all duration-200 rounded-lg hover:pl-6" style="color: #e2e8f0; hover:background: #00e5ff10; hover:color: #00e5ff;">
-              <i class="fas fa-angle-right w-4 inline-block mr-2 text-white" style="color: #00e5ff;"></i>User Dashboard
+            <a href="user.html" class="block px-4 py-2 transition-all duration-200 rounded-lg hover:pl-6" style="color: #e2e8f0; hover:background: #49a8b310; hover:color: #49a8b3;">
+              <i class="fas fa-angle-right w-4 inline-block mr-2 text-white" style="color: #49a8b3;"></i>User Dashboard
             </a>
-            <a href="admin.html" class="block px-4 py-2 transition-all duration-200 rounded-lg hover:pl-6" style="color: #e2e8f0; hover:background: #00e5ff10; hover:color: #00e5ff;">
-              <i class="fas fa-angle-right w-4 inline-block mr-2 text-white" style="color: #00e5ff;"></i>Admin Dashboard
+            <a href="admin.html" class="block px-4 py-2 transition-all duration-200 rounded-lg hover:pl-6" style="color: #e2e8f0; hover:background: #49a8b310; hover:color: #49a8b3;">
+              <i class="fas fa-angle-right w-4 inline-block mr-2 text-white" style="color: #49a8b3;"></i>Admin Dashboard
             </a>
           </div>
         </div>
       </div>
 
       <!-- Mobile Action Buttons - ALL IN ROWS, NO SCROLLING -->
-      <div class="mt-6 pt-4 border-t space-y-4" style="border-color: #00e5ff30;">
+      <div class="mt-6 pt-4 border-t space-y-4" style="border-color: #49a8b330;">
         
       <!-- Row 1: RTL and Dark Mode Toggles Side by Side -->
 <div class="grid grid-cols-2 gap-3">
@@ -181,8 +181,8 @@ navbar.innerHTML = `
   <!-- Mobile RTL Toggle -->
   <button 
     id="mobileRtlToggle"
-    class="flex items-center justify-center gap-2 px-3 py-3 rounded-xl border-2 text-sm transition-all duration-300 hover:bg-[#00e5ff10]"
-    style="border-color:#00e5ff;color:#00e5ff;"
+    class="flex items-center justify-center gap-2 px-3 py-3 rounded-xl border-2 text-sm transition-all duration-300 hover:bg-[#49a8b310]"
+    style="border-color:#49a8b3;color:#49a8b3;"
   >
     <i class="fas fa-exchange-alt"></i>
     <span class="rtl-text">RTL</span>
@@ -191,8 +191,8 @@ navbar.innerHTML = `
   <!-- Mobile Dark Mode Toggle -->
   <button 
     id="mobileDarkToggle"
-    class="flex items-center justify-center gap-2 px-3 py-3 rounded-xl border-2 text-sm transition-all duration-300 hover:bg-[#00e5ff10]"
-    style="border-color:#00e5ff;color:#00e5ff;"
+    class="flex items-center justify-center gap-2 px-3 py-3 rounded-xl border-2 text-sm transition-all duration-300 hover:bg-[#49a8b310]"
+    style="border-color:#49a8b3;color:#49a8b3;"
   >
     <i id="mobileDarkIcon" class="fas fa-moon"></i>
     <span class="dark-text">Dark</span>
@@ -214,8 +214,8 @@ navbar.innerHTML = `
 
        <a href="signup.html"
    class="px-5 py-2.5 font-medium text-center rounded-lg border-2
-          text-[#00e5ff] border-[#00e5ff]
-          hover:bg-[#00e5ff] hover:text-[#0F172A]
+          text-[#49a8b3] border-[#49a8b3]
+          hover:bg-[#49a8b3] hover:text-[#0F172A]
           transition-all duration-300 hover:scale-105 hover:shadow-lg">
                       <i class="fas fa-user-plus"></i>
 
@@ -261,7 +261,7 @@ navbar.innerHTML = `
     navButtons.forEach(btn => {
       if (btn) {
         btn.classList.add("active-link");
-        btn.style.color = "#00e5ff";
+        btn.style.color = "#49a8b3";
       }
     });
   }
@@ -275,7 +275,7 @@ navbar.innerHTML = `
         (currentPage === 'home1.html' && href === 'index.html') ||
         (currentPage === 'home2.html' && href === 'home2.html')) {
       link.classList.add("active-link");
-      link.style.color = "#00e5ff";
+      link.style.color = "#49a8b3";
     }
   });
 
@@ -292,7 +292,7 @@ navbar.innerHTML = `
     
     if (href === currentPage) {
       link.classList.add("active-link");
-      link.style.color = "#00e5ff";
+      link.style.color = "#49a8b3";
     }
   });
 
@@ -430,7 +430,7 @@ function toggleRTL() {
     mobileRtlSpan.textContent = isRTL ? "RTL" : "LTR";
   }
 
-  localStorage.setItem("printforge-rtl", !isRTL);
+  localStorage.setItem("Printforge-rtl", !isRTL);
 }
 
 rtlToggle?.addEventListener("click", toggleRTL);
@@ -438,7 +438,7 @@ mobileRtlToggle?.addEventListener("click", toggleRTL);
 
 
 // Load saved RTL preference
-const savedRTL = localStorage.getItem("printforge-rtl") === "true";
+const savedRTL = localStorage.getItem("Printforge-rtl") === "true";
 
 if (savedRTL) {
   document.documentElement.dir = "rtl";
@@ -487,7 +487,7 @@ function updateThemeIcons(isDark) {
 
 
 // Load saved theme
-const savedDarkMode = localStorage.getItem("printforge-dark") === "true";
+const savedDarkMode = localStorage.getItem("Printforge-dark") === "true";
 
 if (savedDarkMode) {
   document.documentElement.classList.add("dark");
@@ -502,7 +502,7 @@ function toggleTheme() {
 
   const isDark = document.documentElement.classList.toggle("dark");
 
-  localStorage.setItem("printforge-dark", isDark);
+  localStorage.setItem("Printforge-dark", isDark);
 
   updateThemeIcons(isDark);
 }
@@ -522,7 +522,7 @@ mobileDarkToggle?.addEventListener("click", toggleTheme);
     }
     .dark nav {
       background-color: #0a2342 !important;
-      border-bottom-color: #00e5ff !important;
+      border-bottom-color: #49a8b3 !important;
     }
     .dark .text-gray-800, 
     .dark a:not(.text-white):not([style*="background"]):not(.fa-*) {
@@ -540,32 +540,32 @@ mobileDarkToggle?.addEventListener("click", toggleTheme);
     .dark [style*="color: #e2e8f0"] {
       color: #e2e8f0 !important;
     }
-    .dark [style*="background: #00e5ff"] {
-      background: #00e5ff !important;
-      color: #001f3f !important;
+    .dark [style*="background: #49a8b3"] {
+      background: #49a8b3 !important;
+      color: #214f6e !important;
     }
-    .dark [style*="border-color: #00e5ff"] {
-      border-color: #00e5ff !important;
+    .dark [style*="border-color: #49a8b3"] {
+      border-color: #49a8b3 !important;
     }
     .dark .hover\\:bg-cyan-light:hover {
-      background-color: #00e5ff20 !important;
+      background-color: #49a8b320 !important;
     }
     
     /* Cyan utilities */
     .text-cyan {
-      color: #00e5ff !important;
+      color: #49a8b3 !important;
     }
     .bg-cyan-light {
-      background-color: #00e5ff10;
+      background-color: #49a8b310;
     }
     .hover\\:bg-cyan-light:hover {
-      background-color: #00e5ff20;
+      background-color: #49a8b320;
     }
     .hover\\:text-cyan:hover {
-      color: #00e5ff !important;
+      color: #49a8b3 !important;
     }
     .border-cyan {
-      border-color: #00e5ff !important;
+      border-color: #49a8b3 !important;
     }
     
     /* RTL Specific Styles */
@@ -618,7 +618,7 @@ mobileDarkToggle?.addEventListener("click", toggleTheme);
     
     /* Active link styles */
     .active-link {
-      color: #00e5ff !important;
+      color: #49a8b3 !important;
       font-weight: 500;
     }
     

@@ -4,11 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Signup - GrowwPrint</title>
+<title>Signup - PrintIQ</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
 
-<link rel="icon" href="growwpark_logo.jpg">
+    <link rel="icon" href="growwpark_logo.jpg">
 
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -17,8 +17,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
 
 .focus-ring-cyan:focus{
 outline:none;
-box-shadow:0 0 0 4px rgba(0,229,255,0.25);
-border-color:#00E5FF;
+box-shadow:0 0 0 4px rgba(73,168,179,0.25);
+border-color:#49a8b3;
 }
 
 *{
@@ -47,39 +47,103 @@ margin-right:30px;
 }
 }
 
+/* Ensure perfect circle for control buttons */
+#rtl-toggle, #theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background-color: #0A2472;
+    border: 1px solid #49a8b3;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+#rtl-toggle i, #theme-toggle i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 1rem;
+    color: #49a8b3;
+}
+
+/* controls positioned absolutely at top right corner of the page */
+.control-wrapper {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 50;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.controls-outer {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    background: transparent;
+}
+
+/* ensure main card doesn't have absolute controls inside */
+#main-card {
+    position: relative;
+}
+
+/* adjust for RTL */
+html[dir="rtl"] .control-wrapper {
+    right: auto;
+    left: 20px;
+}
+
+/* make sure content doesn't hide behind fixed buttons on mobile */
+@media (max-width: 640px) {
+    .control-wrapper {
+        top: 10px;
+        right: 10px;
+    }
+    html[dir="rtl"] .control-wrapper {
+        left: 10px;
+        right: auto;
+    }
+    body {
+        padding-top: 60px;
+    }
+}
+
 </style>
 </head>
 
-<body class="min-h-screen flex items-center justify-center p-4 bg-white" id="theme-body">
+<body class="min-h-screen flex flex-col items-center justify-center p-4 bg-white" id="theme-body">
 
-<!-- MAIN CARD -->
-
-<div class="w-full max-w-5xl rounded-3xl overflow-hidden relative bg-white border-2 border-[#0A2472]/25" id="main-card">
-
-<!-- CONTROLS -->
-
-<div class="absolute top-4 right-4 z-30 flex items-center gap-2">
-
-<button id="rtl-toggle" class="bg-[#0A2472] border border-[#00E5FF] p-2.5 rounded-full shadow-md">
-<i class="fas fa-exchange-alt text-[#00E5FF]"></i>
-</button>
-
-<button id="theme-toggle" class="bg-[#0A2472] border border-[#00E5FF] p-2.5 rounded-full shadow-md">
-<i id="theme-icon" class="fas fa-moon text-[#00E5FF]"></i>
-</button>
-
+<!-- CONTROLS - fixed at top right corner of the page -->
+<div class="control-wrapper">
+    <div class="controls-outer">
+        <button id="rtl-toggle" class="hover:scale-105 transition-transform">
+            <i class="fas fa-exchange-alt"></i>
+        </button>
+        <button id="theme-toggle" class="hover:scale-105 transition-transform">
+            <i id="theme-icon" class="fas fa-moon"></i>
+        </button>
+    </div>
 </div>
+
+<!-- MAIN CARD (no internal controls) -->
+<div class="w-full max-w-5xl rounded-3xl overflow-hidden relative bg-white border-2 border-[#0A2472]/25" id="main-card">
 
 <div class="flex flex-col lg:flex-row">
 
 <!-- LEFT PANEL -->
-
 <div class=" w-full lg:w-1/2 p-8 bg-[#0A2472]" id="login-panel">
 
 <div class="flex justify-center mb-8">
 
 <a href="index.html" class="logo text-2xl font-bold text-white">
-Groww<span class="text-[#00E5FF]">Print</span>
+Print<span class="text-[#49a8b3]">IQ</span>
 </a>
 
 </div>
@@ -94,69 +158,69 @@ Create Account
 <div>
 
 <label class="text-blue-200 text-sm flex items-center gap-2">
-<i class="fas fa-user text-[#00E5FF]"></i> Full Name
+<i class="fas fa-user text-[#49a8b3]"></i> Full Name
 </label>
 
 <input type="text"
 placeholder="John Doe"
-class="w-full mt-1 px-4 py-3 rounded-xl border border-[#00E5FF]/30 bg-white/10 text-white placeholder-blue-300 focus-ring-cyan">
+class="w-full mt-1 px-4 py-3 rounded-xl border border-[#49a8b3]/30 bg-white/10 text-white placeholder-blue-300 focus-ring-cyan">
 
 </div>
 
 <div>
 
 <label class="text-blue-200 text-sm flex items-center gap-2">
-<i class="fas fa-envelope text-[#00E5FF]"></i> Work Email
+<i class="fas fa-envelope text-[#49a8b3]"></i> Work Email
 </label>
 
 <input type="email"
-placeholder="engineer@printlab.com"
-class="w-full mt-1 px-4 py-3 rounded-xl border border-[#00E5FF]/30 bg-white/10 text-white placeholder-blue-300 focus-ring-cyan">
+placeholder="engineer@Printlab.com"
+class="w-full mt-1 px-4 py-3 rounded-xl border border-[#49a8b3]/30 bg-white/10 text-white placeholder-blue-300 focus-ring-cyan">
 
 </div>
 
 <div>
 
 <label class="text-blue-200 text-sm flex items-center gap-2">
-<i class="fas fa-lock text-[#00E5FF]"></i> Password
+<i class="fas fa-lock text-[#49a8b3]"></i> Password
 </label>
 
 <input type="password"
 placeholder="••••••••"
-class="w-full mt-1 px-4 py-3 rounded-xl border border-[#00E5FF]/30 bg-white/10 text-white placeholder-blue-300 focus-ring-cyan">
+class="w-full mt-1 px-4 py-3 rounded-xl border border-[#49a8b3]/30 bg-white/10 text-white placeholder-blue-300 focus-ring-cyan">
 
 </div>
 
 <div class="flex items-start gap-2 text-sm">
 
-<input type="checkbox" class="accent-[#00E5FF] mt-1">
+<input type="checkbox" class="accent-[#49a8b3] mt-1">
 
 <label class="text-blue-200">
 I agree to the
-<a href="#" class="text-[#00E5FF] font-bold">Terms</a>
+<a href="#" class="text-[#49a8b3] font-bold">Terms</a>
 and
-<a href="#" class="text-[#00E5FF] font-bold">Privacy</a>
+<a href="#" class="text-[#49a8b3] font-bold">Privacy</a>
 </label>
 
 </div>
 
-<button class="w-full bg-[#00E5FF] text-[#0A2472] font-semibold py-3 rounded-xl hover:opacity-90">
+<button class="w-full bg-[#49a8b3] text-[#0A2472] font-semibold py-3 rounded-xl hover:opacity-90">
 <i class="fas fa-user-plus mr-2"></i>Create Account
 </button><br>
 
 <div class="relative my-6">
-<div class="border-t border-[#00E5FF]/30"></div>
+<div class="border-t border-[#49a8b3]/30"></div>
 
 </div>
 
 <div class="flex gap-3">
 
-<button class="social-btn flex-1 border border-[#00E5FF]/50 py-3 rounded-xl text-blue-200">
-<i class="fab fa-microsoft text-[#00E5FF]"></i> Microsoft
+<button class="social-btn flex-1 border border-[#49a8b3]/50 py-3 rounded-xl text-blue-200">
+<i class="fab fa-microsoft text-[#49a8b3]"></i> Microsoft
 </button>
 
-<button class="social-btn flex-1 border border-[#00E5FF]/50 py-3 rounded-xl text-blue-200">
-<i class="fab fa-google text-[#00E5FF]"></i> Google
+<button class="social-btn flex-1 border border-[#49a8b3]/50 py-3 rounded-xl text-blue-200">
+<i class="fab fa-google text-[#49a8b3]"></i> Google
 </button>
 
 </div>
@@ -165,7 +229,7 @@ and
 
 Already have an account?
 
-<a href="login.html" class="text-[#00E5FF] font-bold">
+<a href="login.html" class="text-[#49a8b3] font-bold">
 Login
 </a>
 
@@ -176,16 +240,15 @@ Login
 </div>
 
 <!-- RIGHT PANEL -->
-
 <div class="bureau-side w-full lg:w-1/2 flex items-center justify-center p-10 relative text-white"
 
-style="background:linear-gradient(155deg,#0A2472 0%,#003153 60%,#00E5FF 220%)">
+style="background:linear-gradient(155deg,#0A2472 0%,#003153 60%,#49a8b3 220%)">
 
 <div class="max-w-md">
 
-<div class="mb-6 border border-[#00E5FF] px-4 py-2 rounded-full inline-block">
+<div class="mb-6 border border-[#49a8b3] px-4 py-2 rounded-full inline-block">
 
-<i class="fas fa-cubes text-[#00E5FF] mr-1"></i>
+<i class="fas fa-cubes text-[#49a8b3] mr-1"></i>
 industrial SLA/SLS
 
 </div>
@@ -196,19 +259,19 @@ Start Printing Today
 
 <div class="space-y-4 text-lg">
 
-<p><i class="fas fa-check text-[#00E5FF] mr-2"></i>20+ Advanced Materials</p>
+<p><i class="fas fa-check text-[#49a8b3] mr-2"></i>20+ Advanced Materials</p>
 
-<p><i class="fas fa-check text-[#00E5FF] mr-2"></i>Free STL Analysis</p>
+<p><i class="fas fa-check text-[#49a8b3] mr-2"></i>Free STL Analysis</p>
 
-<p><i class="fas fa-check text-[#00E5FF] mr-2"></i>Bulk Printing Discounts</p>
+<p><i class="fas fa-check text-[#49a8b3] mr-2"></i>Bulk Printing Discounts</p>
 
-<p><i class="fas fa-check text-[#00E5FF] mr-2"></i>Dedicated Manager</p>
+<p><i class="fas fa-check text-[#49a8b3] mr-2"></i>Dedicated Manager</p>
 
 </div>
 
-<div class="mt-8 border border-[#00E5FF]/60 px-6 py-3 rounded-full inline-block">
+<div class="mt-8 border border-[#49a8b3]/60 px-6 py-3 rounded-full inline-block">
 
-<i class="fas fa-star text-[#00E5FF] mr-2"></i>
+<i class="fas fa-star text-[#49a8b3] mr-2"></i>
 Join 350+ Service Bureaus
 
 </div>
@@ -220,6 +283,8 @@ Join 350+ Service Bureaus
 </div>
 
 </div>
+
+<!-- NOTE: controls are fixed at top right corner -->
 
 <script>
 

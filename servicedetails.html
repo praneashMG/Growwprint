@@ -3,336 +3,340 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Servicedetails-GrowwPrint</title>
+    <title>Servicedetails-PrintPrint</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-             <link rel="icon" href="growwpark_logo.jpg">
-                    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<script>
-  tailwind.config = {
-    darkMode: 'class'
-  }
-</script>
-
+    <link rel="icon" href="growwpark_logo.jpg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <style>
+        /* Remove any potential margin/padding from the footer's container */
+        #footer {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
+        footer {
+            margin-top: 0 !important;
+        }
+        /* Ensure no extra spacing from previous sections */
+        section:last-of-type {
+            margin-bottom: 0 !important;
+        }
+    </style>
 </head>
 <body>
-       <div id="navbar"></div>
-<!-- =======================================
-   SERVICE DETAILS HERO BANNER
-======================================= -->
-<section class="relative bg-white dark:bg-black overflow-hidden">
+    <div id="navbar"></div>
+    <!-- =======================================
+        SERVICE DETAILS HERO BANNER
+    ======================================= -->
+    <section class="relative bg-white dark:bg-black overflow-hidden">
 
-  <!-- Background Image -->
-  <div class="absolute inset-0 bg-black/75">
-    <img src="images\img12.avif" 
-         alt="3D Printing Service" 
-         class="w-full h-full object-cover opacity-20 dark:opacity-30">
-  </div>
+        <!-- Background Image -->
+        <div class="absolute inset-0 bg-black/75">
+            <img src="images/img12.avif" 
+                 alt="3D Printing Service" 
+                 class="w-full h-full object-cover opacity-20 dark:opacity-30">
+        </div>
 
-  <!-- Overlay Content -->
-  <div class="relative z-10 max-w-7xl mx-auto px-6 mt-20 lg:px-20 py-28 text-center">
+        <!-- Overlay Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-6 mt-20 lg:px-20 py-28 text-center">
 
-    <h1 class="text-4xl md:text-5xl font-bold text-white dark:text-white mb-4">
-      Precision <span class="text-[#00E5FF]">3D Printing</span> Services
-    </h1>
+            <h1 class="text-4xl md:text-5xl font-bold text-white dark:text-white mb-4">
+                Precision <span class="text-[#49a8b3]">3D Printing</span> Services
+            </h1>
 
-    <p class="text-white dark:text-gray-300 text-lg md:text-xl mb-8 max-w-3xl mx-auto">
-      Custom additive manufacturing solutions for prototypes, production parts, and specialized applications. Fast, reliable, and quality-assured.
-    </p>
+            <p class="text-white dark:text-gray-300 text-lg md:text-xl mb-8 max-w-3xl mx-auto">
+                Custom additive manufacturing solutions for prototypes, production parts, and specialized applications. Fast, reliable, and quality-assured.
+            </p>
 
-    <div class="flex flex-col sm:flex-row justify-center gap-4">
-      <a href="contact.html" 
-         class="px-8 py-4 rounded-xl font-semibold bg-[#00E5FF] text-black
-                hover:bg-white hover:text-black dark:hover:bg-white dark:hover:text-black
-                transition-all duration-300 shadow-lg">
-        Request a Quote
-      </a>
-      <a href="services.html" 
-         class="px-8 py-4 rounded-xl font-semibold border-2 border-[#00E5FF] text-[#00E5FF]
-                hover:bg-[#00E5FF] hover:text-black
-                transition-all duration-300 shadow-lg">
-        Explore Services
-      </a>
-    </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="contact.html" 
+                   class="px-8 py-4 rounded-xl font-semibold bg-[#49a8b3] text-black
+                          hover:bg-white hover:text-black dark:hover:bg-white dark:hover:text-black
+                          transition-all duration-300 shadow-lg">
+                    Request a Quote
+                </a>
+                <a href="services.html" 
+                   class="px-8 py-4 rounded-xl font-semibold border-2 border-[#49a8b3] text-[#49a8b3]
+                          hover:bg-[#49a8b3] hover:text-black
+                          transition-all duration-300 shadow-lg">
+                    Explore Services
+                </a>
+            </div>
 
-  </div>
+        </div>
 
-</section>
-<!-- =======================================
-   SERVICE OVERVIEW SECTION
-======================================= -->
-<section class="py-24 bg-white dark:bg-black transition-colors duration-300">
+    </section>
+    <!-- =======================================
+        SERVICE OVERVIEW SECTION
+    ======================================= -->
+    <section class="py-24 bg-white dark:bg-black transition-colors duration-300">
 
-  <div class="max-w-7xl mx-auto px-6 lg:px-20 flex flex-col md:flex-row items-center gap-12">
+        <div class="max-w-7xl mx-auto px-6 lg:px-20 flex flex-col md:flex-row items-center gap-12">
 
-    <!-- Text Content -->
-    <div class="md:w-1/2 text-center md:text-left">
-      <h2 class="text-3xl md:text-4xl font-bold text-black dark:text-white mb-6">
-        About Our 3D Printing Service
-      </h2>
-      <p class="text-gray-700 dark:text-gray-300 mb-6">
-        Our 3D printing service provides precision and efficiency across a wide range of materials and technologies. From functional prototypes to production-ready parts, we ensure quality and accuracy at every step.
-      </p>
-      <ul class="space-y-3 text-gray-700 dark:text-gray-300">
-        <li> Rapid prototyping for product development</li>
-        <li> High-quality parts with fine detail and smooth finish</li>
-        <li> Wide range of materials including PLA, Resin, Nylon, and more</li>
-        <li> Scalable production from 1 unit to 1000+</li>
-      </ul>
-    
-    </div>
+            <!-- Text Content -->
+            <div class="md:w-1/2 text-center md:text-left">
+                <h2 class="text-3xl md:text-4xl font-bold text-black dark:text-white mb-6">
+                    About Our 3D Printing Service
+                </h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-6">
+                    Our 3D Printing service provides precision and efficiency across a wide range of materials and technologies. From functional prototypes to production-ready parts, we ensure quality and accuracy at every step.
+                </p>
+                <ul class="space-y-3 text-gray-700 dark:text-gray-300">
+                    <li>⦿ Rapid prototyping for product development</li>
+                    <li>⦿ High-quality parts with fine detail and smooth finish</li>
+                    <li>⦿ Wide range of materials including PLA, Resin, Nylon, and more</li>
+                    <li>⦿ Scalable production from 1 unit to 1000+</li>
+                </ul>
+            
+            </div>
 
-    <!-- Image -->
-    <div class="md:w-1/2">
-      <img src="images\Surface Finishing.webp" 
-           alt="3D Printing Overview" 
-           class="rounded-2xl shadow-lg w-full h-auto object-cover">
-    </div>
+            <!-- Image -->
+            <div class="md:w-1/2">
+                <img src="images/Surface Finishing.webp" 
+                     alt="3D Printing Overview" 
+                     class="rounded-2xl shadow-lg w-full h-auto object-cover">
+            </div>
 
-  </div>
+        </div>
 
-</section>
-<!-- =======================================
-   SERVICE DETAILS PAGE - DETAILED INDUSTRIES
-======================================= -->
-<section class="bg-white dark:bg-black transition-colors duration-300">
+    </section>
+    <!-- =======================================
+        SERVICE DETAILS PAGE - DETAILED INDUSTRIES
+    ======================================= -->
+    <section class="bg-white dark:bg-black transition-colors duration-300">
 
-  <div class="max-w-7xl mx-auto px-6 lg:px-20 py-24">
+        <div class="max-w-7xl mx-auto px-6 lg:px-20 py-24">
 
-    <!-- Page Heading -->
-    <div class="text-center mb-20">
-      <h1 class="text-4xl md:text-5xl font-bold text-black dark:text-white">
-        Industries We Serve in Detail
-      </h1>
-      <p class="mt-4 text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-        Explore our precision 3D printing solutions tailored for each industry. From rapid prototyping to production-grade components, we deliver quality at scale.
-      </p>
-    </div>
+            <!-- Page Heading -->
+            <div class="text-center mb-20">
+                <h1 class="text-4xl md:text-5xl font-bold text-black dark:text-white">
+                    Industries We Serve in Detail
+                </h1>
+                <p class="mt-4 text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+                    Explore our precision 3D Printing solutions tailored for each industry. From rapid prototyping to production-grade components, we deliver quality at scale.
+                </p>
+            </div>
 
-    <!-- ====================
-         Aerospace Section
-    ==================== -->
-    <div class="flex flex-col lg:flex-row items-center gap-10 mb-24">
-      
-      <!-- Image -->
-      <div class="lg:w-1/2 h-64 lg:h-96 overflow-hidden rounded-2xl shadow-lg">
-        <img src="images/img8.avif" alt="Aerospace Industry" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
-      </div>
+            <!-- ====================
+                Aerospace Section
+            ==================== -->
+            <div class="flex flex-col lg:flex-row items-center gap-10 mb-24">
+                
+                <!-- Image -->
+                <div class="lg:w-1/2 h-64 lg:h-96 overflow-hidden rounded-2xl shadow-lg">
+                    <img src="images/img8.avif" alt="Aerospace Industry" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                </div>
 
-      <!-- Content -->
-      <div class="lg:w-1/2">
-        <h2 class="text-3xl font-bold text-black dark:text-white mb-4">
-          Aerospace
-        </h2>
-        <p class="text-gray-600 dark:text-gray-400 mb-4">
-          We produce lightweight, high-strength aerospace components, designed for precision and regulatory compliance. From prototypes to flight-ready parts, our additive manufacturing solutions reduce lead times while maintaining safety standards.
-        </p>
-        <ul class="list-disc pl-5 space-y-2 text-gray-600 dark:text-gray-400 mb-4">
-          <li>Lightweight structural components</li>
-          <li>Functional prototypes & production parts</li>
-          <li>Material traceability & compliance</li>
-        </ul>
-        
-      </div>
-    </div>
+                <!-- Content -->
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl font-bold text-black dark:text-white mb-4">
+                        Aerospace
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        We produce lightweight, high-strength aerospace components, designed for precision and regulatory compliance. From prototypes to flight-ready parts, our additive manufacturing solutions reduce lead times while maintaining safety standards.
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-600 dark:text-gray-400 mb-4">
+                        <li>Lightweight structural components</li>
+                        <li>Functional prototypes & production parts</li>
+                        <li>Material traceability & compliance</li>
+                    </ul>
+                    
+                </div>
+            </div>
 
-    <!-- ====================
-         Automotive Section
-    ==================== -->
-    <div class="flex flex-col lg:flex-row-reverse items-center gap-10 mb-24">
-      
-      <!-- Image -->
-      <div class="lg:w-1/2 h-64 lg:h-96 overflow-hidden rounded-2xl shadow-lg">
-        <img src="images/Automotive.avif" alt="Automotive Industry" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
-      </div>
+            <!-- ====================
+                Automotive Section
+            ==================== -->
+            <div class="flex flex-col lg:flex-row-reverse items-center gap-10 mb-24">
+                
+                <!-- Image -->
+                <div class="lg:w-1/2 h-64 lg:h-96 overflow-hidden rounded-2xl shadow-lg">
+                    <img src="images/Automotive.avif" alt="Automotive Industry" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                </div>
 
-      <!-- Content -->
-      <div class="lg:w-1/2">
-        <h2 class="text-3xl font-bold text-black dark:text-white mb-4">
-          Automotive
-        </h2>
-        <p class="text-gray-600 dark:text-gray-400 mb-4">
-          We specialize in functional prototypes, tooling components, and custom automotive parts for performance-driven applications. Our 3D printing solutions accelerate R&D while allowing for complex geometries impossible with traditional manufacturing.
-        </p>
-        <ul class="list-disc pl-5 space-y-2 text-gray-600 dark:text-gray-400 mb-4">
-          <li>Custom tooling & fixtures</li>
-          <li>Functional prototypes & assemblies</li>
-          <li>High-performance materials for automotive use</li>
-        </ul>
-        
-      </div>
-    </div>
+                <!-- Content -->
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl font-bold text-black dark:text-white mb-4">
+                        Automotive
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        We specialize in functional prototypes, tooling components, and custom automotive parts for performance-driven applications. Our 3D Printing solutions accelerate R&D while allowing for complex geometries impossible with traditional manufacturing.
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-600 dark:text-gray-400 mb-4">
+                        <li>Custom tooling & fixtures</li>
+                        <li>Functional prototypes & assemblies</li>
+                        <li>High-performance materials for automotive use</li>
+                    </ul>
+                    
+                </div>
+            </div>
 
-    <!-- ====================
-         Medical Section
-    ==================== -->
-    <div class="flex flex-col lg:flex-row items-center gap-10 mb-24">
-      
-      <!-- Image -->
-      <div class="lg:w-1/2 h-64 lg:h-96 overflow-hidden rounded-2xl shadow-lg">
-        <img src="images/img7.avif" alt="Medical Industry" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
-      </div>
+            <!-- ====================
+                Medical Section
+            ==================== -->
+            <div class="flex flex-col lg:flex-row items-center gap-10 mb-24">
+                
+                <!-- Image -->
+                <div class="lg:w-1/2 h-64 lg:h-96 overflow-hidden rounded-2xl shadow-lg">
+                    <img src="images/img7.avif" alt="Medical Industry" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                </div>
 
-      <!-- Content -->
-      <div class="lg:w-1/2">
-        <h2 class="text-3xl font-bold text-black dark:text-white mb-4">
-          Medical
-        </h2>
-        <p class="text-gray-600 dark:text-gray-400 mb-4">
-          Our biocompatible materials and precision 3D printing solutions support surgical tools, medical devices, dental models, and implants. Accuracy, safety, and regulatory compliance are built into every part.
-        </p>
-        <ul class="list-disc pl-5 space-y-2 text-gray-600 dark:text-gray-400 mb-4">
-          <li>Medical and dental device prototypes</li>
-          <li>Biocompatible material printing</li>
-          <li>High-detail anatomical models</li>
-        </ul>
-        
-      </div>
-    </div>
+                <!-- Content -->
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl font-bold text-black dark:text-white mb-4">
+                        Medical
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        Our biocompatible materials and precision 3D Printing solutions support surgical tools, medical devices, dental models, and implants. Accuracy, safety, and regulatory compliance are built into every part.
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-600 dark:text-gray-400 mb-4">
+                        <li>Medical and dental device prototypes</li>
+                        <li>Biocompatible material Printing</li>
+                        <li>High-detail anatomical models</li>
+                    </ul>
+                    
+                </div>
+            </div>
 
-    <!-- ====================
-         Robotics Section
-    ==================== -->
-    <div class="flex flex-col lg:flex-row-reverse items-center gap-10 mb-24">
-      
-      <!-- Image -->
-      <div class="lg:w-1/2 h-64 lg:h-96 overflow-hidden rounded-2xl shadow-lg">
-        <img src="images/img3.avif" alt="Robotics Industry" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
-      </div>
+            <!-- ====================
+                Robotics Section
+            ==================== -->
+            <div class="flex flex-col lg:flex-row-reverse items-center gap-10 mb-24">
+                
+                <!-- Image -->
+                <div class="lg:w-1/2 h-64 lg:h-96 overflow-hidden rounded-2xl shadow-lg">
+                    <img src="images/img3.avif" alt="Robotics Industry" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                </div>
 
-      <!-- Content -->
-      <div class="lg:w-1/2">
-        <h2 class="text-3xl font-bold text-black dark:text-white mb-4">
-          Robotics
-        </h2>
-        <p class="text-gray-600 dark:text-gray-400 mb-4">
-          Complex geometries, lightweight components, and precise motion assemblies optimized for robotics applications. Reduce assembly times and improve functionality with additive manufacturing.
-        </p>
-        <ul class="list-disc pl-5 space-y-2 text-gray-600 dark:text-gray-400 mb-4">
-          <li>Lightweight structural parts</li>
-          <li>Precision mechanical assemblies</li>
-          <li>Custom robotic end-effectors</li>
-        </ul>
-        
-      </div>
-    </div>
+                <!-- Content -->
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl font-bold text-black dark:text-white mb-4">
+                        Robotics
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        Complex geometries, lightweight components, and precise motion assemblies optimized for robotics applications. Reduce assembly times and improve functionality with additive manufacturing.
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-600 dark:text-gray-400 mb-4">
+                        <li>Lightweight structural parts</li>
+                        <li>Precision mechanical assemblies</li>
+                        <li>Custom robotic end-effectors</li>
+                    </ul>
+                    
+                </div>
+            </div>
 
-    <!-- ====================
-         Consumer Goods Section
-    ==================== -->
-    <div class="flex flex-col lg:flex-row items-center gap-10 mb-24">
-      
-      <!-- Image -->
-      <div class="lg:w-1/2 h-64 lg:h-96 overflow-hidden rounded-2xl shadow-lg">
-        <img src="images\FDM Printing.jpeg" alt="Consumer Goods" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
-      </div>
+            <!-- ====================
+                Consumer Goods Section
+            ==================== -->
+            <div class="flex flex-col lg:flex-row items-center gap-10 mb-24">
+                
+                <!-- Image -->
+                <div class="lg:w-1/2 h-64 lg:h-96 overflow-hidden rounded-2xl shadow-lg">
+                    <img src="images/FDM Printing.jpeg" alt="Consumer Goods" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                </div>
 
-      <!-- Content -->
-      <div class="lg:w-1/2">
-        <h2 class="text-3xl font-bold text-black dark:text-white mb-4">
-          Consumer Goods
-        </h2>
-        <p class="text-gray-600 dark:text-gray-400 mb-4">
-          Rapid prototyping, limited batch production, and customized consumer products. Our additive manufacturing helps brands innovate faster with lower cost.
-        </p>
-        <ul class="list-disc pl-5 space-y-2 text-gray-600 dark:text-gray-400 mb-4">
-          <li>Product prototyping</li>
-          <li>Short-run production</li>
-          <li>Material customization</li>
-        </ul>
-        
-      </div>
-    </div>
+                <!-- Content -->
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl font-bold text-black dark:text-white mb-4">
+                        Consumer Goods
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        Rapid prototyping, limited batch production, and customized consumer products. Our additive manufacturing helps brands innovate faster with lower cost.
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-600 dark:text-gray-400 mb-4">
+                        <li>Product prototyping</li>
+                        <li>Short-run production</li>
+                        <li>Material customization</li>
+                    </ul>
+                    
+                </div>
+            </div>
 
-    <!-- ====================
-         Engineering Section
-    ==================== -->
-    <div class="flex flex-col lg:flex-row-reverse items-center gap-10 mb-24">
-      
-      <!-- Image -->
-      <div class="lg:w-1/2 h-64 lg:h-96 overflow-hidden rounded-2xl shadow-lg">
-        <img src="images/img9.webp" alt="Engineering Industry" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
-      </div>
+            <!-- ====================
+                Engineering Section
+            ==================== -->
+            <div class="flex flex-col lg:flex-row-reverse items-center gap-10 mb-24">
+                
+                <!-- Image -->
+                <div class="lg:w-1/2 h-64 lg:h-96 overflow-hidden rounded-2xl shadow-lg">
+                    <img src="images/img9.webp" alt="Engineering Industry" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                </div>
 
-      <!-- Content -->
-      <div class="lg:w-1/2">
-        <h2 class="text-3xl font-bold text-black dark:text-white mb-4">
-          Engineering
-        </h2>
-        <p class="text-gray-600 dark:text-gray-400 mb-4">
-          Custom mechanical parts, assemblies, and design validation for industrial engineering applications. Optimize your manufacturing workflows with precision additive solutions.
-        </p>
-        <ul class="list-disc pl-5 space-y-2 text-gray-600 dark:text-gray-400 mb-4">
-          <li>Mechanical assemblies</li>
-          <li>Custom components</li>
-          <li>Design & workflow optimization</li>
-        </ul>
-        
-      </div>
-    </div>
+                <!-- Content -->
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl font-bold text-black dark:text-white mb-4">
+                        Engineering
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        Custom mechanical parts, assemblies, and design validation for industrial engineering applications. Optimize your manufacturing workflows with precision additive solutions.
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-600 dark:text-gray-400 mb-4">
+                        <li>Mechanical assemblies</li>
+                        <li>Custom components</li>
+                        <li>Design & workflow optimization</li>
+                    </ul>
+                    
+                </div>
+            </div>
 
-  </div>
-</section>
-<!-- =======================================
-   FINAL CTA / CONTACT BANNER SECTION
-======================================= -->
-<section class="relative py-24 bg-black dark:bg-[#0B1120]">
+        </div>
+    </section>
+    <!-- =======================================
+        FINAL CTA / CONTACT BANNER SECTION
+    ======================================= -->
+    <section class="relative py-24 bg-black dark:bg-[#0B1120]">
 
-  <!-- Background Image -->
-  <div class="absolute inset-0">
-    <img src="images\machine 3D.webp" alt="3D Printing Background"
-         class="w-full h-full object-cover opacity-30 dark:opacity-50">
-    <div class="absolute inset-0 bg-black/40 dark:bg-black/70"></div>
-  </div>
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img src="images/machine 3D.webp" alt="3D Printing Background"
+                 class="w-full h-full object-cover opacity-30 dark:opacity-50">
+            <div class="absolute inset-0 bg-black/40 dark:bg-black/70"></div>
+        </div>
 
-  <div class="relative max-w-7xl mx-auto px-6 lg:px-20 text-center">
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-20 text-center">
 
-    <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
-      Ready to Bring Your Project to Life?
-    </h2>
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                Ready to Bring Your Project to Life?
+            </h2>
 
-    <p class="text-gray-300 text-lg md:text-xl mb-10 max-w-3xl mx-auto">
-      Connect with our 3D printing experts today and get precise, cost-effective additive manufacturing solutions tailored to your industry needs.
-    </p>
+            <p class="text-gray-300 text-lg md:text-xl mb-10 max-w-3xl mx-auto">
+                Connect with our 3D Printing experts today and get precise, cost-effective additive manufacturing solutions tailored to your industry needs.
+            </p>
 
-    <div class="flex flex-col sm:flex-row justify-center gap-6">
-      <a href="contact.html"
-         class="inline-block px-8 py-4 rounded-xl font-semibold
-                bg-[#00E5FF] text-black
-                hover:bg-white hover:text-black
-                transition-all duration-300 shadow-lg">
-        Request a Quote
-      </a>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="contact.html"
+                   class="inline-block px-8 py-4 rounded-xl font-semibold
+                          bg-[#49a8b3] text-black
+                          hover:bg-white hover:text-black
+                          transition-all duration-300 shadow-lg">
+                    Request a Quote
+                </a>
 
-      <a href="contact.html"
-         class="inline-block px-8 py-4 rounded-xl font-semibold
-                border-2 border-[#00E5FF] text-white
-                hover:bg-[#00E5FF] hover:text-black
-                transition-all duration-300 shadow-lg">
-        Call Our Experts
-      </a>
-    </div>
+                <a href="contact.html"
+                   class="inline-block px-8 py-4 rounded-xl font-semibold
+                          border-2 border-[#49a8b3] text-white
+                          hover:bg-[#49a8b3] hover:text-black
+                          transition-all duration-300 shadow-lg">
+                    Call Our Experts
+                </a>
+            </div>
 
-    <p class="text-gray-400 text-sm mt-6">
-      Or email us at <a href="mailto:info@3dprintburo.com" class="text-[#00E5FF] hover:underline">info@3dprintburo.com</a>
-    </p>
-  </div>
+            <p class="text-gray-400 text-sm mt-6">
+                Or email us at <a href="mailto:info@3dPrintburo.com" class="text-[#49a8b3] hover:underline">info@3dPrintburo.com</a>
+            </p>
+        </div>
 
-</section>
+    </section>
 
-
-
-
-
-
-
-
-
-
-                     
-       <div id="footer"></div>
-      <script src="navbar.js"> </script>
-        <script src="footer.js"> </script>
+    <!-- Footer container - margin/padding explicitly removed -->
+    <div id="footer" style="margin-top: 0; padding-top: 0;"></div>
+    <script src="navbar.js"> </script>
+    <script src="footer.js"> </script>
 </body>
 </html>
