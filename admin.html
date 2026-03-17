@@ -20,7 +20,9 @@
             --cyan-light: #49a8b320;
             --card-border: #49a8b340;
         }
-        
+        body i{
+            color: black;
+        }
         body {
             background-color: #f5f7fc;
             transition: background-color 0.3s ease, color 0.3s ease;
@@ -267,12 +269,13 @@
             <!-- MOBILE TOGGLE BUTTONS -->
             <div class="lg:hidden px-6 py-4 flex items-center gap-3 border-b" style="border-color: #49a8b340;">
                 <span class="text-sm font-medium text-blue-200 mr-2">Settings:</span>
-                <button id="mobileRtlToggleBtn" class="toggle-base border" style="background: #49a8b320; color: #49a8b3; border-color: #49a8b340;">
-                    <i class="fas fa-arrow-right-arrow-left text-lg"></i>
-                </button>
-                <button id="mobileDarkToggleBtn" class="toggle-base border" style="background: #49a8b320; color: #49a8b3; border-color: #49a8b340;">
-                    <i class="fas fa-moon text-lg"></i>
-                </button>
+               <button id="mobileRtlToggleBtn" class="toggle-base border bg-[#49a8b3] border-[#49a8b3]/40 flex items-center justify-center">
+  <i class="fas fa-arrow-right-arrow-left text-lg text-[#32666c]" style="color: #32666c !important;"></i>
+</button>
+
+<button id="mobileDarkToggleBtn" class="toggle-base border bg-[#49a8b3]/20 border-[#49a8b3]/40 flex items-center justify-center">
+  <i class="fas fa-moon text-lg " style="color: #32666c !important;"></i>
+</button>
             </div>
 
             <!-- navigation menu with page links -->

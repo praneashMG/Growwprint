@@ -70,20 +70,18 @@ navbar.innerHTML = `
       <!-- Right Controls - Desktop -->
       <div class="hidden xl:flex items-center space-x-3 rtl:space-x-reverse">
         
-        <!-- RTL Toggle -->
-        <button id="rtlToggle" class="px-3 py-1.5 text-sm font-medium rounded-lg border-2 transition-all duration-300 hover:scale-105" style="border-color: #49a8b3; color: #49a8b3; hover:background: #49a8b310;">
-          RTL
-        </button>
+       <button id="rtlToggle" class="px-3 py-1.5 flex items-center justify-center text-sm font-medium rounded-lg border-2 border-[#49a8b3] text-[#49a8b3] hover:bg-[#49a8b3]/10 transition-all duration-300 hover:scale-105">
+  RTL
+</button>
 
-        <!-- Dark Mode Toggle -->
-        <button id="darkToggle" class="w-10 h-10 rounded-full hover:bg-cyan-light flex items-center justify-center transition-all duration-300" style="color: #49a8b3;">
-          <i id="darkIcon" class="fas fa-moon text-lg"></i>
-        </button>
+<button id="darkToggle" class="px-3 py-0.5 flex items-center justify-center rounded-lg border-2 border-[#49a8b3] text-[#49a8b3] hover:bg-[#49a8b3]/10 transition-all duration-300 hover:scale-105">
+  <i id="darkIcon" class="fas fa-moon text-lg"></i>
+</button>
 
         <!-- Desktop Login & Signup Buttons -->
       <a href="login.html"
    class="px-5 py-2.5 font-semibold rounded-lg transition-all duration-300
-          bg-cyan-400 text-slate-900
+          bg-[#49a8b3] text-slate-900
           hover:bg-cyan-300 hover:scale-105 hover:shadow-lg">
   Login
 </a>

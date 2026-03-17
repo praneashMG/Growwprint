@@ -19,7 +19,12 @@
             --cyan-light: #49a8b320;
             --card-border: #49a8b340;
         }
-        
+         body i{
+            color: black;
+        }
+        body #text{
+            color:#366c91;
+        }
         body {
             background-color: #f5f7fc;
             transition: background-color 0.3s ease, color 0.3s ease;
@@ -431,12 +436,8 @@
                             </div>
                             
                             <div class="mt-4 pt-2 flex gap-2">
-                                <button class="flex-1 py-2 rounded-xl text-sm font-medium transition" style="background: #49a8b320; color: #366c91;" onclick="showPage('printqueue'); return false;">
-                                    <i class="fas fa-plus mr-2"></i> Add to queue
-                                </button>
-                                <button class="px-4 py-2 rounded-xl text-sm font-medium transition" style="background: #49a8b3; color: white;">
-                                    <i class="fas fa-sync-alt"></i>
-                                </button>
+                               
+                               
                             </div>
                         </div>
                         
@@ -472,18 +473,11 @@
                                     <span class="ml-auto text-xs text-gray-500">yesterday</span>
                                 </div>
                                 <div class="flex items-center gap-2 p-2 hover:bg-gray-50 rounded-xl transition">
-                                    <img src="images\profile4.jpg" class="w-8 h-8 rounded-full border-2" style="border-color: #49a8b3;" onerror="this.src='https://via.placeholder.com/32'">
-                                    <div>
-                                        <span class="text-sm font-medium text-gray-800">David Kim</span>
-                                        <p class="text-xs text-gray-500">Order placed</p>
-                                    </div>
-                                    <span class="ml-auto text-xs text-gray-500">yesterday</span>
+                                   
                                 </div>
                             </div>
                             <div class="mt-4">
-                                <button class="w-full py-2 rounded-xl text-sm font-medium transition" style="background: #49a8b320; color: #366c91;" onclick="showPage('clients'); return false;">
-                                    View all clients (23)
-                                </button>
+                               
                             </div>
                         </div>
                     </div>
@@ -537,9 +531,7 @@
                                 </div>
                             </div>
                             <div class="mt-4">
-                                <button class="w-full py-2 rounded-xl text-sm font-medium transition" style="background: #49a8b320; color: #366c91;" onclick="showPage('materials'); return false;">
-                                    Manage materials
-                                </button>
+                            
                             </div>
                         </div>
                         
@@ -591,9 +583,7 @@
                                 </div>
                             </div>
                             <div class="mt-4">
-                                <button class="w-full py-2 rounded-xl text-sm font-medium transition" style="background: #49a8b320; color: #366c91;">
-                                    Check all printers
-                                </button>
+                               
                             </div>
                         </div>
                     </div>
